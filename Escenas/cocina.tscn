@@ -6,11 +6,12 @@
 [ext_resource type="Script" uid="uid://d3v40fx6qc7a4" path="res://Scrips/IngredienteArrastrable.gd" id="3_b5anw"]
 [ext_resource type="Script" uid="uid://cupu1t68gdvaa" path="res://Scrips/ZonaOlla.gd" id="3_h561l"]
 [ext_resource type="Texture2D" uid="uid://3bw7uee4usba" path="res://botones/frasco.png" id="4_s4ijj"]
-[ext_resource type="Texture2D" uid="uid://crjwyv0oiccd8" path="res://botones/agua.png" id="6_b5anw"]
+[ext_resource type="Texture2D" uid="uid://c05aw7o5qleqw" path="res://botones/agua.png" id="6_b5anw"]
 [ext_resource type="Texture2D" uid="uid://3sfodvo57f6c" path="res://botones/azucar_sin.png" id="6_xrhem"]
 [ext_resource type="Script" uid="uid://bylbmhsdrggta" path="res://Escenas/CarruselIngredientes.gd" id="8_h561l"]
 [ext_resource type="Texture2D" uid="uid://cpq8ssq4nx638" path="res://botones/redondel_resultado (2).png" id="9_v7c8n"]
 [ext_resource type="Texture2D" uid="uid://dqalokn8frgkl" path="res://botones/back.png" id="10_v7c8n"]
+[ext_resource type="AudioStream" uid="uid://beybsfylqle2d" path="res://musica_sfx/musica de cocina.mp3" id="12_xrhem"]
 
 [node name="Control" type="Control" unique_id=1766700942]
 layout_mode = 3
@@ -175,5 +176,9 @@ offset_right = 14.0
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=667458297]
+stream = ExtResource("12_xrhem")
+autoplay = true
 
 [connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
