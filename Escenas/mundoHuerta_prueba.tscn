@@ -227,6 +227,19 @@ label_settings = ExtResource("11_3ssh1")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Nivel" type="Label" parent="Topos_derrotados" unique_id=33959955]
+offset_left = 1723.0
+offset_top = 167.0
+offset_right = 1832.0
+offset_bottom = 214.0
+scale = Vector2(0.88, 0.88)
+theme_override_fonts/font = ExtResource("10_3ssh1")
+theme_override_font_sizes/font_size = 34
+text = "NIVEL 1"
+label_settings = ExtResource("11_3ssh1")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Barra_vida" type="CanvasLayer" parent="." unique_id=1652684238]
 script = ExtResource("13_u24l1")
 

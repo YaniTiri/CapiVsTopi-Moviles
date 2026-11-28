@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://bpvem033xkijj"]
+
+[ext_resource type="Script" uid="uid://dtjerf17kg0qx" path="res://Escenas/anuncio_simulado.gd" id="1_0yc58"]
+[ext_resource type="LabelSettings" uid="uid://npsdjyyktbs6" path="res://tipografias/mensajes_label_settings.tres" id="1_7jmh5"]
+[ext_resource type="LabelSettings" uid="uid://b1awagy0mk5j0" path="res://tipografias/semillasHUD_settings.tres" id="2_mcbs2"]
+
+[node name="AnuncioSimulado" type="CanvasLayer" unique_id=1359277282]
+process_mode = 3
+layer = 200
+script = ExtResource("1_0yc58")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=663391760]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextoVideo" type="Label" parent="." unique_id=1403901309]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+text = "REPRODUCIENDO PUBLICIDAD..."
+label_settings = ExtResource("1_7jmh5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ContadorLabel" type="Label" parent="." unique_id=2063419028]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -435.0
+offset_top = 40.0
+offset_right = -45.0
+offset_bottom = 69.0
+grow_horizontal = 0
+text = "recompensa en 5 segundos..."
+label_settings = ExtResource("2_mcbs2")
+
+[node name="BotonCerrar1" type="TextureButton" parent="." unique_id=1641618229]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BotonCerrar" type="Button" parent="." unique_id=1674193725]
+visible = false
+offset_left = 40.0
+offset_top = 28.0
+offset_right = 215.0
+offset_bottom = 86.0
+theme_override_font_sizes/font_size = 36
+text = "X CERRAR"
+
+[node name="TimerCuentaRegresiva" type="Timer" parent="." unique_id=761927133]
+process_mode = 3
+autostart = true
+
+[connection signal="pressed" from="BotonCerrar" to="." method="_on_boton_cerrar_pressed"]

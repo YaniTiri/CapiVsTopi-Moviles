@@ -12,6 +12,9 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mbn1r"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4mvdn"]
+size = Vector2(20, 46.326576)
+
 [node name="Nivel3" type="Node2D" unique_id=2084416755]
 script = ExtResource("1_4mvdn")
 numero_de_nivel = 3
@@ -77,3 +80,10 @@ debug_color = Color(0.660971, 0, 0.36298633, 0.41960785)
 stream = ExtResource("9_acpao")
 volume_db = -10.0
 autoplay = true
+
+[node name="AreaPiso" type="Area2D" parent="." unique_id=118543813]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaPiso" unique_id=648320181]
+position = Vector2(993.99994, 875.00006)
+scale = Vector2(100.29195, -9.497181)
+shape = SubResource("RectangleShape2D_4mvdn")

@@ -12,6 +12,9 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mbn1r"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7jvdo"]
+size = Vector2(20, 46.326576)
+
 [node name="Nivel7" type="Node2D" unique_id=2084416755]
 script = ExtResource("1_7jvdo")
 numero_de_nivel = 7
@@ -36,7 +39,7 @@ metadata/_edit_lock_ = true
 [node name="SpawnerTopos" type="Marker2D" parent="." unique_id=2042843427]
 position = Vector2(3083, 626)
 script = ExtResource("5_gjyw8")
-dificultad_actual = 2
+dificultad_actual = 3
 tiempo_min_topos = 2.5
 tiempo_max_topos = 4.5
 
@@ -77,3 +80,10 @@ debug_color = Color(0.660971, 0, 0.36298633, 0.41960785)
 stream = ExtResource("9_0xjwj")
 volume_db = -10.0
 autoplay = true
+
+[node name="AreaPiso" type="Area2D" parent="." unique_id=590123444]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaPiso" unique_id=1779101177]
+position = Vector2(993.99994, 875.00006)
+scale = Vector2(100.29195, -9.497181)
+shape = SubResource("RectangleShape2D_7jvdo")

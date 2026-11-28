@@ -20,12 +20,25 @@ func _ready() -> void: #Con esto nuevo bajan tomando en cuenta las parcelas y se
 	
 	global_position.y = carriles_y.pick_random() + ajuste_visual_y 
 	
-	# Al final de la función, evaluamos qué color le asignó el Spawner antes de nacer
-	if tipo_color == "verde": 
-		$AnimationPlayer.play ("topi_camina_verde")
+	# según el tipo de topo:
+	if tipo_color == "verde":
+		vida = 50      
+		velocidad_actual = -120.0
+		$AnimationPlayer.play("topi_camina_verde")
+		
 	elif tipo_color == "amarillo":
-		$AnimationPlayer.play ("topi_camina_amarillo")
+		vida = 40
+		velocidad_actual = -90.0
+		$AnimationPlayer.play("topi_camina_amarillo")
+		
+	elif tipo_color == "especial":
+		vida = 60
+		velocidad_actual = -120.0
+		# $AnimationPlayer.play("topi_camina_especial")
+		
 	else:
+		vida = 30                  # Estándar
+		velocidad_actual = -80.0
 		$AnimationPlayer.play("topi_camina")
 		
 
@@ -86,7 +99,11 @@ func morir() -> void:
 	$Sprite2D.modulate = Color(1, 1, 1)
 	GameManager.sumar_puntaje_topos()
 	
+	#Apaga el movimiento
 	velocidad_actual = 0.0
+	velocity = Vector2.ZERO
+	set_physics_process(false) 
+	
 	$TimerAtaque.stop()
 	
 	$CollisionShape2D2.set_deferred("disabled", true)

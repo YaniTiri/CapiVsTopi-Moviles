@@ -16,10 +16,12 @@ var mejora_canion_techo = preload("res://Escenas/canion_techo.tscn")
 #@export var desbloquear_valla: bool = false #NUEVA VARIABLE para desbloquear boton en nivel 2
 
 func _ready() -> void:
+	GameManager.nivel_actual = numero_de_nivel
 	GameManager.topos_muertos_por_nivel = topos_a_derrotar
 	GameManager.actualizar_topos.emit(GameManager.topos_derrotados)
 	GameManager.actualizar_topos.connect(chequear_victoria)
 	GameManager.planta_del_nivel= planta_nivel
+	
 	#if desbloquear_valla: #NUEVO PARA VER LA VALLA
 	#	botones_huerta.get_node("BotonEscudo").show()
 	#else:
