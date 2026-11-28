@@ -1,9 +1,12 @@
 extends CanvasLayer
 
 @onready var label_topos: Label = $oleadaTopos
+@onready var label_nivel: Label = $Nivel
 
 func _ready() -> void:
-	
+	await get_tree().process_frame 
+	label_nivel.text = "NIVEL " + str(GameManager.nivel_actual)
+		
 	GameManager.actualizar_topos.connect(actualizar_texto_topos)
 	actualizar_texto_topos(GameManager.topos_derrotados)
 	

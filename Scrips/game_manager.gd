@@ -120,9 +120,11 @@ func registrar_planta_destruida() -> void:
 		
 func activar_game_over() -> void:
 	plantas_destruidas= 0
-	monedas = 0
-	tomates_cosechados = 0
-	limpiar_mejoras()
+	topos_derrotados = 0
+	#monedas = 0
+	#tomates_cosechados = 0
+	#nivel_actual = 1
+	#limpiar_mejoras()
 	game_over.emit()
 	get_tree().call_deferred("change_scene_to_file", "res://Escenas/perdiste.tscn")
 	
@@ -151,7 +153,9 @@ func vallas_piedra_actuales(cantidad: int):
 	vallas_piedra += cantidad
 	if vallas_piedra <= 0:
 		vallas_piedra = 0
-		mejoras_desbloqueadas["valla_piedra"] = false
+		mejoras_desbloqueadas["escudo_piedra"] = false
+	else:
+		mejoras_desbloqueadas["escudo_piedra"] = true
 	actualizar_vallas_piedra.emit(vallas_piedra)
 
 # Bomba anti topos:
@@ -193,16 +197,22 @@ func resetear_para_nuevo_nivel():
 	#print("variables topos y plantas derrotados a CERO")
 	
 func tienda_comprar(item: String) -> bool:
-	var precio = precios_mejoras[item]
+	var precio = precios_mejoras.get(item, 9999)
+	var es_consumible = item in ["escudo_piedra", "semillas_poderosas", "pocion_curativa", "bomba_anti_topos", "agua", "azucar", "aceite"]
 	
-	if monedas >= precio and mejoras_desbloqueadas[item] == false:
+	# Se puede comprar si:
+	if monedas >= precio and (es_consumible or mejoras_desbloqueadas.get(item, false) == false):
 		monedas -= precio
-		mejoras_desbloqueadas[item] = true
 		actualizar_monedas.emit(monedas)
-		print("Compra exitosa! Desbloqueaste: ", item)
+		
+		# si no es consumible:
+		if not es_consumible:
+			mejoras_desbloqueadas[item] = true
+			
+		print("Compraste: ", item)
 		return true
 	else:
-		print("No tenes suficientes monedas o ya lo tenes")
+		print("No te alcanzan las monedas o ya lo tenés")
 		return false
 		
 func limpiar_mejoras() -> void:
@@ -224,7 +234,7 @@ func obtener_total_logros() -> int:
 	return cuenta
 
 #-----------------------------------------------
-#FUNCION PARA REGISTRAR NIVELES AVANZADOS:
+#PARA REGISTRAR NIVELES QUE AVANZAMOS:
 #-----------------------------------------------
 func registrar_nivel_ganado(numero_nivel: int) -> void:
 	if numero_nivel >= nivel_maximo_desbloqueado:
@@ -232,7 +242,7 @@ func registrar_nivel_ganado(numero_nivel: int) -> void:
 		print("¡Nuevo nivel máximo desbloqueado!: ", nivel_maximo_desbloqueado)
 
 #-----------------------------------------------
-#FUNCION PARA MOSTRAR EL POP UP DE DESBLOQUEOS:
+#PARA MOSTRAR EL POP UP DE DESBLOQUEOS:
 #-----------------------------------------------
 func obtener_premio_nivel(nivel: int) -> String:
 	var premios: Dictionary = {

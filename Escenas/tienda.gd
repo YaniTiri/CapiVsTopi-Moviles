@@ -11,6 +11,26 @@ extends Node2D
 @onready var boton_azucar: TextureButton = $BotonAzucar
 @onready var boton_aceite: TextureButton = $BotonAceite
 
+# ==========================================
+# CANTIDADES DE CONSUMIBLES POR COMPRA
+# ==========================================
+@export var pack_vallas_piedra: int = 3
+@export var pack_semillas_poderosas: int = 9
+@export var pack_pociones: int = 3
+@export var pack_bombas: int = 2
+
+# ==========================================
+# NIVEL REQUERIDO PARA DESBLOQUEAR MEJORAS:
+# ==========================================
+var nivel_requerido: Dictionary = {
+	"canion_techo": 2,
+	"semillas_poderosas": 1,
+	"herramienta_escudo": 2,
+	"pocion_curativa": 1,
+	"escudo_piedra": 3,
+	"bomba_anti_topos": 4,
+	"ametralladora_canion": 5 
+}
 
 func _ready() -> void:
 	
@@ -21,16 +41,18 @@ func _ready() -> void:
 	actualizar_botones()
 
 func actualizar_botones() -> void:
-	# 1. BOTONES DE MEJORAS / COMBATE (Se bloquean si ya las compraste o no alcanzan las monedas)
+	# 1. MEJORAS PERMANENTES (Solo se compran 1 vez)
 	actualizar_estado_boton(boton_canion, "canion_techo")
-	actualizar_estado_boton(boton_super_semillas, "semillas_poderosas")
 	actualizar_estado_boton(boton_escudo, "herramienta_escudo")
+	actualizar_estado_boton(boton_ametralladora, "ametralladora_canion")
+
+	# 2. CONSUMIBLES (Se compran x paquetes)
+	actualizar_estado_boton(boton_super_semillas, "semillas_poderosas")
 	actualizar_estado_boton(boton_pocion, "pocion_curativa")
 	actualizar_estado_boton(boton_escudo_piedra, "escudo_piedra")
 	actualizar_estado_boton(boton_bomba, "bomba_anti_topos")
-	actualizar_estado_boton(boton_ametralladora, "ametralladora_canion")
 
-	# 2. INSUMOS DE COCINA (Libres: solo se bloquean si no alcanzan las monedas)
+	# 2. INSUMOS DE COCINA (Libre, compras lo que quieras)
 	actualizar_estado_ingrediente(boton_agua, "agua")
 	actualizar_estado_ingrediente(boton_azucar, "azucar")
 	actualizar_estado_ingrediente(boton_aceite, "aceite")
@@ -42,76 +64,143 @@ func actualizar_estado_boton(boton: TextureButton, item_id: String) -> void:
 		return
 	
 	var precio: int = GameManager.precios_mejoras.get(item_id, 0)
-	var ya_desbloqueado: bool = GameManager.mejoras_desbloqueadas.get(item_id, false)
-	
-	# Habilitación y opacidad
-	boton.disabled = ya_desbloqueado or GameManager.monedas < precio
-	boton.modulate = Color(0.5, 0.5, 0.5) if boton.disabled else Color(1, 1, 1)
+	var es_consumible: bool = item_id in ["escudo_piedra", "semillas_poderosas", "pocion_curativa", "bomba_anti_topos"]
+	var ya_comprado: bool = GameManager.mejoras_desbloqueadas.get(item_id, false)
+	# Si ya tiene la ametralladora, el cañón figura como comprado:
+	if item_id == "canion_techo" and GameManager.mejoras_desbloqueadas.get("ametralladora_canion", false):
+		ya_comprado = true
+		
+	# Verificación de nivel según el diccionario:
+	var nivel_minimo: int = nivel_requerido.get(item_id, 1)
+	var bloqueado_por_nivel: bool = GameManager.nivel_actual < nivel_minimo
 
-	# Actualización del Label hijo con el precio del GameManager
-	actualizar_label_precio(boton, precio, ya_desbloqueado)
+	var label: Label = boton.get_node_or_null("Label")
+
+	if bloqueado_por_nivel:
+		boton.disabled = true
+		boton.modulate = Color(0.3, 0.3, 0.3)
+		if label != null:
+			label.text = "Nivel " + str(nivel_minimo)
+	elif not es_consumible and ya_comprado:
+		# Las mejoras permanentes:
+		boton.disabled = true
+		boton.modulate = Color(0.5, 0.5, 0.5)
+		if label != null:
+			label.text = "Comprado"
+	elif item_id == "ametralladora_canion" and not GameManager.mejoras_desbloqueadas.get("canion_techo", false):
+		boton.disabled = true
+		boton.modulate = Color(0.4, 0.4, 0.4)
+		#if label != null:
+		#	label.text = "Req. Cañón"
+	else:
+		# Los consumibles y mejoras pendientes muestran su precio:
+		var alcanza_dinero: bool = GameManager.monedas >= precio
+		boton.disabled = not alcanza_dinero
+		boton.modulate = Color(1, 1, 1) if alcanza_dinero else Color(0.5, 0.5, 0.5)
+		if label != null:
+			if es_consumible:
+				var cantidad_tenemos = obtener_stock_actual(item_id)
+				label.text = "$ " + str(precio) + " (x" + str(cantidad_tenemos) + ")"
+			else:
+				label.text = "$ " + str(precio)
 	
 
-# Función auxiliar para insumos de cocina: actualiza estado y texto del Label de precio
+# insumos de cocina: actualiza estado y texto del Label de precio
 func actualizar_estado_ingrediente(boton: TextureButton, item_id: String) -> void:
 	if boton == null:
 		return
 	
 	var precio: int = GameManager.precios_mejoras.get(item_id, 0)
-	boton.disabled = GameManager.monedas < precio
-	boton.modulate = Color(0.5, 0.5, 0.5) if boton.disabled else Color(1, 1, 1)
+	var alcanza_dinero: bool = GameManager.monedas >= precio
+	boton.disabled = not alcanza_dinero
+	boton.modulate = Color(1, 1, 1) if alcanza_dinero else Color(0.5, 0.5, 0.5)
 
-	# Actualización del Label hijo con el precio
-	actualizar_label_precio(boton, precio, false)
-
-
-# Busca el nodo Label hijo del botón y le actualiza el precio
-func actualizar_label_precio(boton: TextureButton, precio: int, ya_desbloqueado: bool = false) -> void:
 	var label: Label = boton.get_node_or_null("Label")
 	if label != null:
-		if ya_desbloqueado:
-			label.text = "Comprado"
-		else:
-			label.text = "$ " + str(precio)
+		# cantidad actual en el inventario:
+		var cantidad_actual: int = 0
+		cantidad_actual = InventoryManager.obtener_ingredientes(item_id)
+		# precio y cantidad actual:
+		label.text = "$ " + str(precio) + " (x" + str(cantidad_actual) + ")"
+
+
+func obtener_stock_actual(item_id: String) -> int:
+	match item_id:
+		"semillas_poderosas": return GameManager.semillas_poderosas
+		"escudo_piedra": return GameManager.vallas_piedra
+		"pocion_curativa": return GameManager.pociones_curativas
+		"bomba_anti_topos": return GameManager.bombas_anti_topos
+		_: return 0
+		
+func animar_feedback_boton(boton: Control) -> void:
+	if boton == null:
+		return
+	
+	# color actual
+	var color_original = boton.modulate
+	
+	var tween = create_tween()
+	tween.tween_property(boton, "modulate", Color(2.0, 2.0, 2.0), 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	
+	# color normal:
+	tween.tween_property(boton, "modulate", color_original, 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	
+	# actualiza x si quedó 'Comprado':
+	tween.tween_callback(actualizar_botones)
+	
+# actualiza el precio
+#func actualizar_label_precio(boton: TextureButton, precio: int, ya_desbloqueado: bool = false) -> void:
+#	var label: Label = boton.get_node_or_null("Label")
+#	if label != null:
+#		if ya_desbloqueado:
+#			label.text = "Comprado"
+#		else:
+#			label.text = "$ " + str(precio)
 			
 ################################################################
 func _on_boton_canion_pressed() -> void:
 	GameManager.tienda_comprar("canion_techo")
-	actualizar_botones()
+	animar_feedback_boton(boton_canion)
+
 
 
 func _on_boton_super_semillas_pressed() -> void:
-	GameManager.tienda_comprar("semillas_poderosas")
-	if GameManager.mejoras_desbloqueadas["semillas_poderosas"] == true:
-		GameManager.semillas_poderosas_actuales(10)
-	actualizar_botones()
+	var compra_exitosa = GameManager.tienda_comprar("semillas_poderosas")
+	if compra_exitosa:
+		GameManager.semillas_poderosas_actuales(pack_semillas_poderosas)
+	animar_feedback_boton(boton_super_semillas)
 	
 
 func _on_boton_valla_pressed() -> void:
+	
 	GameManager.tienda_comprar("herramienta_escudo")
-	actualizar_botones()
+	animar_feedback_boton(boton_escudo)
 
 func _on_boton_pocion_pressed() -> void:
-	GameManager.tienda_comprar("pocion_curativa")
-	if GameManager.mejoras_desbloqueadas["pocion_curativa"] == true:
-		GameManager.pociones_actuales(5)
-	actualizar_botones()
+	
+	var compra_exitosa = GameManager.tienda_comprar("pocion_curativa")
+	if compra_exitosa:
+		GameManager.pociones_actuales(pack_pociones)
+	animar_feedback_boton(boton_pocion)
 
 func _on_boton_escudo_piedra_pressed() ->void:
-	GameManager.tienda_comprar("escudo_piedra")
-	if GameManager.mejoras_desbloqueadas["escudo_piedra"] == true:
-		GameManager.vallas_piedra_actuales(3)
-	actualizar_botones()
+	
+	var compra_exitosa = GameManager.tienda_comprar("escudo_piedra")
+	if compra_exitosa:
+		GameManager.vallas_piedra_actuales(pack_vallas_piedra)
+	animar_feedback_boton(boton_escudo_piedra)
 
 func _on_boton_bomba_pressed() ->void:
-	GameManager.tienda_comprar("bomba_anti_topos")
-	if GameManager.mejoras_desbloqueadas["bomba_anti_topos"] == true:
-		GameManager.bombas_actuales(3)
-	actualizar_botones()
+	
+	var compra_exitosa = GameManager.tienda_comprar("bomba_anti_topos")
+	if compra_exitosa:
+		GameManager.bombas_actuales(pack_bombas)
+	animar_feedback_boton(boton_bomba)
 	
 func _on_boton_ametralladora_pressed() ->void:
+	
 	GameManager.tienda_comprar("ametralladora_canion")
-	actualizar_botones()
+	animar_feedback_boton(boton_ametralladora)
 
 # ==============================================================================
 # COMPRAS DE INSUMOS DE COCINA (COMPRA LIBRE / REPETIBLE)
@@ -131,14 +220,17 @@ func comprar_insumo_cocina(id_insumo: String) -> void:
 
 
 func _on_boton_agua_pressed() -> void:
+	animar_feedback_boton(boton_agua)
 	comprar_insumo_cocina("agua")
 
 
 func _on_boton_azucar_pressed() -> void:
+	animar_feedback_boton(boton_azucar)
 	comprar_insumo_cocina("azucar")
 
 
 func _on_boton_aceite_pressed() -> void:
+	animar_feedback_boton(boton_aceite)
 	comprar_insumo_cocina("aceite")
 
 

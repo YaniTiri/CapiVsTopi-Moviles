@@ -17,7 +17,7 @@ var escena_explosion = preload("res://Escenas/explosion.tscn")
 
 
 func _ready() -> void:
-	if GameManager.mejoras_desbloqueadas["herramienta_escudo"] == true:
+	if GameManager.mejoras_desbloqueadas["herramienta_escudo"] == true or GameManager.vallas_piedra > 0:
 		$ContenedorFade/BotonEscudo.show()
 	else:
 		$ContenedorFade/BotonEscudo.hide()
@@ -53,19 +53,27 @@ func actualizar_hud_semillas(cantidad: int) -> void:
 		
 func actualizar_hud_vallas(cantidad: int) -> void:
 	var label_vallas = $ContenedorFade/VallasPiedraLabel
+	var boton_escudo = $ContenedorFade/BotonEscudo
 	
 	if cantidad > 0:
-		# Cambia a la textura de piedra (poné la ruta exacta de tu imagen si la tenés):
-		$ContenedorFade/BotonEscudo.texture_normal = load("res://Assets/boton_piedra.png")
+		boton_escudo.show()
+		boton_escudo.texture_normal = load("res://Assets/boton_piedra.png")
 		if label_vallas != null:
 			label_vallas.text = "x" + str(cantidad)
 			label_vallas.show()
 	else:
-		# Vuelve a la valla de madera normal:
-		$ContenedorFade/BotonEscudo.texture_normal = load("res://Assets/botonescudo.png")
+		
 		if label_vallas != null:
 			label_vallas.text = ""
 			label_vallas.hide()
+			
+		# con la valla de madera desbloqueada:
+		if GameManager.mejoras_desbloqueadas.get("herramienta_escudo", false):
+			boton_escudo.texture_normal = load("res://Assets/botonescudo.png")
+			boton_escudo.show()
+		# sin la valla de madera desbloqueada:
+		else:
+			boton_escudo.hide()
 
 func actualizar_hud_pociones(cantidad: int) -> void:
 	if cantidad > 0:
@@ -163,11 +171,15 @@ func _on_boton_canasta_button_down() -> void:
 
 func _on_boton_escudo_button_down() -> void:	#instanciamos valla
 	var nuevo_escudo = null
-	# Si el jugador tiene vallas de piedra, instancia la de piedra:
+	
 	if GameManager.vallas_piedra > 0:
 		nuevo_escudo = herramienta_escudo_piedra_scene.instantiate()
-	else:
+		
+		
+	elif GameManager.mejoras_desbloqueadas.get("herramienta_escudo", false):
 		nuevo_escudo = herramienta_escudo_scene.instantiate()
+	else:
+		return
 		
 	get_parent().add_child(nuevo_escudo)
 	nuevo_escudo.global_position = nuevo_escudo.get_global_mouse_position()
