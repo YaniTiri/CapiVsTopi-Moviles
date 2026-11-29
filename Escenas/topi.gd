@@ -22,25 +22,28 @@ func _ready() -> void: #Con esto nuevo bajan tomando en cuenta las parcelas y se
 	
 	# según el tipo de topo:
 	if tipo_color == "verde":
-		vida = 50      
+		vida = 100      
 		velocidad_actual = -120.0
 		$AnimationPlayer.play("topi_camina_verde")
 		
 	elif tipo_color == "amarillo":
-		vida = 40
+		vida = 80
 		velocidad_actual = -90.0
 		$AnimationPlayer.play("topi_camina_amarillo")
 		
 	elif tipo_color == "especial":
-		vida = 60
+		vida = 120
 		velocidad_actual = -120.0
 		# $AnimationPlayer.play("topi_camina_especial")
 		
 	else:
-		vida = 30                  # Estándar
+		vida = 60                  # Estándar
 		velocidad_actual = -80.0
 		$AnimationPlayer.play("topi_camina")
 		
+	if has_node("GestorDeHp"):
+		$GestorDeHp.max_hp = vida
+		$GestorDeHp.actual_hp = vida		
 
 
 func _physics_process(delta: float) -> void:

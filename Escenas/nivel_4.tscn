@@ -6,8 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://cxw065dy06eeb" path="res://Escenas/capi.tscn" id="4_x8d27"]
 [ext_resource type="Script" uid="uid://b0tel4kbcad6i" path="res://Escenas/spawner_topos.gd" id="5_h6bvy"]
 [ext_resource type="PackedScene" uid="uid://duenmj8ivln36" path="res://Escenas/mundoHuerta_prueba.tscn" id="6_61pk4"]
-[ext_resource type="FontFile" uid="uid://b3wff4tgo2anj" path="res://tipografias/LuckiestGuy-Regular.ttf" id="7_rvef7"]
+[ext_resource type="FontFile" uid="uid://dt26tqnbpbtxh" path="res://tipografias/LuckiestGuy-Regular.ttf" id="7_rvef7"]
 [ext_resource type="LabelSettings" uid="uid://npsdjyyktbs6" path="res://tipografias/mensajes_label_settings.tres" id="8_6nye7"]
+[ext_resource type="PackedScene" uid="uid://b3rnvlcinjhkr" path="res://Escenas/canasta_cosecha.tscn" id="9_km1yh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mbn1r"]
 
@@ -21,7 +22,7 @@ size = Vector2(20, 46.326576)
 [node name="Nivel4" type="Node2D" unique_id=2084416755]
 script = ExtResource("1_km1yh")
 numero_de_nivel = 4
-topos_a_derrotar = 13
+topos_a_derrotar = 20
 tiempo_huerta = 25.0
 siguiente_escena = "uid://bk5btbnhferk3"
 planta_nivel = ExtResource("2_km1yh")
@@ -43,6 +44,7 @@ metadata/_edit_lock_ = true
 position = Vector2(3083, 626)
 script = ExtResource("5_h6bvy")
 dificultad_actual = 2
+tiempo_max_topos = 5.0
 
 [node name="TimerOleada" type="Timer" parent="SpawnerTopos" unique_id=675300901]
 wait_time = 6.0
@@ -88,3 +90,6 @@ autoplay = true
 position = Vector2(993.99994, 875.00006)
 scale = Vector2(100.29195, -9.497181)
 shape = SubResource("RectangleShape2D_km1yh")
+
+[node name="CanastaCosecha" parent="." unique_id=562744791 instance=ExtResource("9_km1yh")]
+position = Vector2(117, 760)

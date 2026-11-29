@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://duenmj8ivln36" path="res://Escenas/mundoHuerta_prueba.tscn" id="6_llk6u"]
 [ext_resource type="LabelSettings" uid="uid://npsdjyyktbs6" path="res://tipografias/mensajes_label_settings.tres" id="7_l8lnw"]
 [ext_resource type="AudioStream" uid="uid://c8y5fwf6df5sr" path="res://musica_sfx/nivel_1.mp3" id="8_rbs6h"]
+[ext_resource type="PackedScene" uid="uid://b3rnvlcinjhkr" path="res://Escenas/canasta_cosecha.tscn" id="10_yeyq8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l8lnw"]
 
@@ -17,7 +18,7 @@ size = Vector2(20, 46.326576)
 
 [node name="Nivel1" type="Node2D" unique_id=2084416755]
 script = ExtResource("1_gj223")
-topos_a_derrotar = 4
+topos_a_derrotar = 6
 tiempo_huerta = 30.0
 siguiente_escena = "uid://ck8s6rl8v8bjd"
 planta_nivel = ExtResource("2_310hg")
@@ -85,3 +86,6 @@ autoplay = true
 position = Vector2(993.99994, 875.00006)
 scale = Vector2(100.29195, -9.497181)
 shape = SubResource("RectangleShape2D_310hg")
+
+[node name="CanastaCosecha" parent="." unique_id=562744791 instance=ExtResource("10_yeyq8")]
+position = Vector2(117, 760)

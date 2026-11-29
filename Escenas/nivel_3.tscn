@@ -9,6 +9,7 @@
 [ext_resource type="FontFile" uid="uid://dt26tqnbpbtxh" path="res://tipografias/LuckiestGuy-Regular.ttf" id="7_kb6w6"]
 [ext_resource type="LabelSettings" uid="uid://npsdjyyktbs6" path="res://tipografias/mensajes_label_settings.tres" id="8_dlb0g"]
 [ext_resource type="AudioStream" uid="uid://d4cxkvxc43nmd" path="res://musica_sfx/nivel_2.mp3" id="9_acpao"]
+[ext_resource type="PackedScene" uid="uid://b3rnvlcinjhkr" path="res://Escenas/canasta_cosecha.tscn" id="10_ia6el"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mbn1r"]
 
@@ -18,7 +19,7 @@ size = Vector2(20, 46.326576)
 [node name="Nivel3" type="Node2D" unique_id=2084416755]
 script = ExtResource("1_4mvdn")
 numero_de_nivel = 3
-topos_a_derrotar = 10
+topos_a_derrotar = 15
 tiempo_huerta = 25.0
 siguiente_escena = "uid://0pbis823vcnq"
 planta_nivel = ExtResource("2_4mvdn")
@@ -40,8 +41,7 @@ metadata/_edit_lock_ = true
 position = Vector2(3083, 626)
 script = ExtResource("5_bp2kh")
 dificultad_actual = 2
-tiempo_min_topos = 4.5
-tiempo_max_topos = 6.0
+tiempo_max_topos = 5.0
 
 [node name="TimerOleada" type="Timer" parent="SpawnerTopos" unique_id=675300901]
 wait_time = 6.0
@@ -87,3 +87,6 @@ autoplay = true
 position = Vector2(993.99994, 875.00006)
 scale = Vector2(100.29195, -9.497181)
 shape = SubResource("RectangleShape2D_4mvdn")
+
+[node name="CanastaCosecha" parent="." unique_id=562744791 instance=ExtResource("10_ia6el")]
+position = Vector2(117, 760)

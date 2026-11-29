@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://b3rnvlcinjhkr"]
+
+[ext_resource type="Texture2D" uid="uid://dqufkqpsjsgkc" path="res://Assets/canastas/sombra.png" id="1_7cl5o"]
+[ext_resource type="Script" uid="uid://cwbjcwheocmlg" path="res://Escenas/canasta_cosecha.gd" id="1_padsr"]
+[ext_resource type="Texture2D" uid="uid://dyrpi0n68hud3" path="res://Assets/canastas/canastaVacia.png" id="2_ceupn"]
+[ext_resource type="Texture2D" uid="uid://v4os6t25c5wf" path="res://Assets/canastas/canasta_tomates.png" id="3_padsr"]
+[ext_resource type="Texture2D" uid="uid://icakgdnnf648" path="res://Assets/canastas/canasta_berenjenas.png" id="4_kty1i"]
+[ext_resource type="Texture2D" uid="uid://hfhjmts18y56" path="res://Assets/canastas/canasta_ajies.png" id="5_geafi"]
+[ext_resource type="Texture2D" uid="uid://c5m7l3hkjr8hx" path="res://Assets/canastas/canasta_uvas.png" id="6_kqy0i"]
+[ext_resource type="Texture2D" uid="uid://cabwur420y3sr" path="res://Assets/canastas/canasta_maiz.png" id="7_a43fy"]
+[ext_resource type="Texture2D" uid="uid://ckr6nthqfjb6c" path="res://Assets/canastas/canasta_frutillas.png" id="8_0kfe5"]
+[ext_resource type="Texture2D" uid="uid://b307j2loqm6cu" path="res://Assets/canastas/canasta_moras.png" id="9_jrkjv"]
+[ext_resource type="Texture2D" uid="uid://r8smxsjawfsx" path="res://Assets/canastas/canasta_calabaza.png" id="10_u885i"]
+[ext_resource type="Texture2D" uid="uid://dy2gcdpaj32xl" path="res://Assets/canastas/canasta_arandanos.png" id="11_o41yv"]
+[ext_resource type="Texture2D" uid="uid://bnjbe27wape2m" path="res://Assets/canastas/canasta_cerezas.png" id="12_5se8u"]
+[ext_resource type="Texture2D" uid="uid://3dt4rc2rk5g2" path="res://Assets/canastas/canasta_dragon.png" id="13_xm5g1"]
+[ext_resource type="LabelSettings" uid="uid://b1awagy0mk5j0" path="res://tipografias/semillasHUD_settings.tres" id="14_ceupn"]
+
+[node name="CanastaCosecha" type="Node2D" unique_id=562744791]
+script = ExtResource("1_padsr")
+
+[node name="Sombra" type="Sprite2D" parent="." unique_id=2086331726]
+position = Vector2(-8, 64)
+texture = ExtResource("1_7cl5o")
+
+[node name="CanastaVacia" type="Sprite2D" parent="." unique_id=611216451]
+texture = ExtResource("2_ceupn")
+
+[node name="ContenedorCanastas" type="Node2D" parent="." unique_id=305727553]
+
+[node name="Canasta_1" type="Sprite2D" parent="ContenedorCanastas" unique_id=1527528651]
+texture = ExtResource("3_padsr")
+
+[node name="Canasta_2" type="Sprite2D" parent="ContenedorCanastas" unique_id=1093153962]
+texture = ExtResource("4_kty1i")
+
+[node name="Canasta_3" type="Sprite2D" parent="ContenedorCanastas" unique_id=1913031299]
+texture = ExtResource("5_geafi")
+
+[node name="Canasta_4" type="Sprite2D" parent="ContenedorCanastas" unique_id=16347990]
+texture = ExtResource("6_kqy0i")
+
+[node name="Canasta_5" type="Sprite2D" parent="ContenedorCanastas" unique_id=623777386]
+texture = ExtResource("7_a43fy")
+
+[node name="Canasta_6" type="Sprite2D" parent="ContenedorCanastas" unique_id=1913191495]
+texture = ExtResource("8_0kfe5")
+
+[node name="Canasta_7" type="Sprite2D" parent="ContenedorCanastas" unique_id=2069721151]
+texture = ExtResource("9_jrkjv")
+
+[node name="Canasta_8" type="Sprite2D" parent="ContenedorCanastas" unique_id=1815639081]
+texture = ExtResource("10_u885i")
+
+[node name="Canasta_9" type="Sprite2D" parent="ContenedorCanastas" unique_id=128010472]
+texture = ExtResource("11_o41yv")
+
+[node name="Canasta_10" type="Sprite2D" parent="ContenedorCanastas" unique_id=1494405631]
+texture = ExtResource("12_5se8u")
+
+[node name="Canasta_11" type="Sprite2D" parent="ContenedorCanastas" unique_id=1046227246]
+texture = ExtResource("13_xm5g1")
+
+[node name="CantidadLabel" type="Label" parent="." unique_id=536589175]
+offset_left = -27.0
+offset_top = 34.0
+offset_right = 26.0
+offset_bottom = 63.0
+text = "000"
+label_settings = ExtResource("14_ceupn")

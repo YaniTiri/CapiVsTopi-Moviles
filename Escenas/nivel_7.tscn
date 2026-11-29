@@ -6,9 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://cxw065dy06eeb" path="res://Escenas/capi.tscn" id="4_kuew7"]
 [ext_resource type="Script" uid="uid://b0tel4kbcad6i" path="res://Escenas/spawner_topos.gd" id="5_gjyw8"]
 [ext_resource type="PackedScene" uid="uid://duenmj8ivln36" path="res://Escenas/mundoHuerta_prueba.tscn" id="6_y4qjs"]
-[ext_resource type="FontFile" uid="uid://b3wff4tgo2anj" path="res://tipografias/LuckiestGuy-Regular.ttf" id="7_sw17b"]
+[ext_resource type="FontFile" uid="uid://dt26tqnbpbtxh" path="res://tipografias/LuckiestGuy-Regular.ttf" id="7_sw17b"]
 [ext_resource type="LabelSettings" uid="uid://npsdjyyktbs6" path="res://tipografias/mensajes_label_settings.tres" id="8_p3peb"]
 [ext_resource type="AudioStream" uid="uid://dssi5ujqrsper" path="res://musica_sfx/nivel7.mp3" id="9_7jvdo"]
+[ext_resource type="PackedScene" uid="uid://b3rnvlcinjhkr" path="res://Escenas/canasta_cosecha.tscn" id="10_flyma"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mbn1r"]
 
@@ -18,8 +19,8 @@ size = Vector2(20, 46.326576)
 [node name="Nivel7" type="Node2D" unique_id=2084416755]
 script = ExtResource("1_7jvdo")
 numero_de_nivel = 7
-topos_a_derrotar = 22
-tiempo_huerta = 20.0
+topos_a_derrotar = 35
+tiempo_huerta = 15.0
 siguiente_escena = "uid://xya2og0gtyky"
 planta_nivel = ExtResource("2_7jvdo")
 
@@ -41,7 +42,7 @@ position = Vector2(3083, 626)
 script = ExtResource("5_gjyw8")
 dificultad_actual = 3
 tiempo_min_topos = 2.5
-tiempo_max_topos = 4.5
+tiempo_max_topos = 3.5
 
 [node name="TimerOleada" type="Timer" parent="SpawnerTopos" unique_id=675300901]
 wait_time = 6.0
@@ -87,3 +88,6 @@ autoplay = true
 position = Vector2(993.99994, 875.00006)
 scale = Vector2(100.29195, -9.497181)
 shape = SubResource("RectangleShape2D_7jvdo")
+
+[node name="CanastaCosecha" parent="." unique_id=562744791 instance=ExtResource("10_flyma")]
+position = Vector2(117, 760)

@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://brqyornaopiq"]
+
+[ext_resource type="Script" uid="uid://cist8sitqqo50" path="res://Escenas/pantalla_granero.gd" id="1_6vkho"]
+[ext_resource type="Texture2D" uid="uid://dy36chx3el4ip" path="res://Assets/Pantalla_Granero.png" id="1_r0wky"]
+[ext_resource type="LabelSettings" uid="uid://b1awagy0mk5j0" path="res://tipografias/semillasHUD_settings.tres" id="3_7yxvg"]
+
+[node name="PantallaGranero" type="Node2D" unique_id=503963482]
+script = ExtResource("1_6vkho")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=927406099]
+offset_right = 2752.0
+offset_bottom = 1536.0
+scale = Vector2(0.7, 0.7)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("1_r0wky")
+
+[node name="Button" type="Button" parent="." unique_id=1025449254]
+modulate = Color(1, 0, 0, 0)
+offset_left = 1540.9999
+offset_top = 98.99999
+offset_right = 1548.9999
+offset_bottom = 106.99999
+scale = Vector2(15.439985, 15.439985)
+
+[node name="ContenedorFrutos" type="Node2D" parent="." unique_id=55946413]
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="Label_1" type="Label" parent="ContenedorFrutos" unique_id=88120326]
+offset_left = 508.0
+offset_top = 436.0
+offset_right = 548.0
+offset_bottom = 459.0
+text = "000"
+label_settings = ExtResource("3_7yxvg")
+
+[node name="Label_2" type="Label" parent="ContenedorFrutos" unique_id=1947417950]
+offset_left = 795.0
+offset_top = 436.0
+offset_right = 848.0
+offset_bottom = 465.0
+text = "000"
+label_settings = ExtResource("3_7yxvg")
+
+[node name="Label_3" type="Label" parent="ContenedorFrutos" unique_id=648732404]
+offset_left = 1088.0
+offset_top = 436.0
+offset_right = 1141.0
+offset_bottom = 465.0
+text = "000"
+label_settings = ExtResource("3_7yxvg")
+
+[node name="Label_4" type="Label" parent="ContenedorFrutos" unique_id=1531296103]
+offset_left = 1387.0
+offset_top = 436.0
+offset_right = 1440.0
+offset_bottom = 465.0
+text = "000"
+label_settings = ExtResource("3_7yxvg")
+
+[node name="Label_5" type="Label" parent="ContenedorFrutos" unique_id=1728723965]
+offset_left = 508.0
+offset_top = 707.0
+offset_right = 561.0
+offset_bottom = 736.0
+text = "000"
+label_settings = ExtResource("3_7yxvg")
+
+[node name="Label_6" type="Label" parent="ContenedorFrutos" unique_id=376418355]
+offset_left = 795.0
+offset_top = 707.0
+offset_right = 848.0
+offset_bottom = 736.0
+text = "000"
+label_settings = ExtResource("3_7yxvg")
+
+[node name="Label_7" type="Label" parent="ContenedorFrutos" unique_id=2023017141]
+offset_left = 1088.0
+offset_top = 707.0
+offset_right = 1141.0
+offset_bottom = 736.0
+text = "000"
+label_settings = ExtResource("3_7yxvg")
+
+[node name="Label_8" type="Label" parent="ContenedorFrutos" unique_id=434672075]
+offset_left = 1387.0
+offset_top = 707.0
+offset_right = 1440.0
+offset_bottom = 736.0
+text = "000"
+label_settings = ExtResource("3_7yxvg")
+
+[node name="Label_9" type="Label" parent="ContenedorFrutos" unique_id=95119963]
+offset_left = 651.0
+offset_top = 963.0
+offset_right = 704.0
+offset_bottom = 992.0
+text = "000"
+label_settings = ExtResource("3_7yxvg")
+
+[node name="Label_10" type="Label" parent="ContenedorFrutos" unique_id=1779985335]
+offset_left = 936.0
+offset_top = 963.0
+offset_right = 989.0
+offset_bottom = 992.0
+text = "000"
+label_settings = ExtResource("3_7yxvg")
+
+[node name="Label_11" type="Label" parent="ContenedorFrutos" unique_id=1835583876]
+offset_left = 1230.0
+offset_top = 963.0
+offset_right = 1283.0
+offset_bottom = 992.0
+text = "000"
+label_settings = ExtResource("3_7yxvg")

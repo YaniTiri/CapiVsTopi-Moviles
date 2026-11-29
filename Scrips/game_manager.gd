@@ -35,16 +35,16 @@ var mejoras_desbloqueadas: Dictionary ={
 }
 #diccionario para los precios de la tienda:
 var precios_mejoras: Dictionary={
-	"canion_techo": 150,
-	"semillas_poderosas": 100,
-	"herramienta_escudo": 100,
+	"canion_techo": 400,
+	"semillas_poderosas": 300,
+	"herramienta_escudo": 200,
 	"agua": 50,
-	"azucar": 50,
-	"aceite": 50,
-	"pocion_curativa": 80,
-	"escudo_piedra": 200,
-	"bomba_anti_topos": 500,
-	"ametralladora_canion": 800 
+	"azucar": 100,
+	"aceite": 150,
+	"pocion_curativa": 150,
+	"escudo_piedra": 600,
+	"bomba_anti_topos": 800,
+	"ametralladora_canion": 1800 
 }
 
 
@@ -246,17 +246,17 @@ func registrar_nivel_ganado(numero_nivel: int) -> void:
 #-----------------------------------------------
 func obtener_premio_nivel(nivel: int) -> String:
 	var premios: Dictionary = {
-		1: "¡Desbloqueaste las semillas de Berenjena y nuevas recetas en la cocina!",
-		2: "¡Desbloqueaste las semillas de Ají!",
-		3: "¡Desbloqueaste una nueva mejora en la Tienda!",
-		4: "¡Desbloqueaste las semillas de Choclo!",
-		5: "¡Desbloqueaste nuevas decoraciones para la Casita!",
-		6: "¡Desbloqueaste las semillas de Lechuga!",
-		7: "¡Desbloqueaste mejoras avanzadas en la Tienda!",
-		8: "¡Desbloqueaste las semillas de Frutilla!",
+		1: "¡Desbloqueaste las semillas poderosas y la poción curativa!",
+		2: "¡Desbloqueaste las vallas de madera y el cañón!",
+		3: "¡Desbloqueaste las vallas de piedra!",
+		4: "¡Desbloqueaste la bomba anti topos!",
+		5: "¡Desbloqueaste el cañón ametralladora!",
+		6: "¡Desbloqueaste las semillas de moras!",
+		7: "¡Desbloqueaste nuevas recetas de cocina!",
+		8: "¡Desbloqueaste las semillas de arándanos!",
 		9: "¡Desbloqueaste recetas especiales de cocina!",
-		10: "¡Desbloqueaste las semillas doradas!",
-		11: "¡Felicitaciones! ¡Completaste todos los niveles de la huerta!"
+		10: "¡Desbloqueaste las semillas de la fruta del dragón!",
+		11: "¡Felicitaciones! ¡Completaste los niveles actuales de la huerta!"
 	}
 	return premios.get(nivel, "")
 	

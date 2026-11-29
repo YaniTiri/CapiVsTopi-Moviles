@@ -324,6 +324,16 @@ stream = ExtResource("6_nrv1i")
 volume_db = -5.0
 autoplay = true
 
+[node name="BotonGranero" type="Button" parent="." unique_id=1685530746]
+modulate = Color(0.26626292, 0.26626292, 0.26626292, 0)
+layout_mode = 0
+offset_left = 1634.0
+offset_top = 209.0
+offset_right = 1642.0
+offset_bottom = 217.0
+scale = Vector2(27.75125, 27.75125)
+
 [connection signal="pressed" from="boton_1" to="." method="_on_boton_1_pressed"]
 [connection signal="pressed" from="boton_2" to="." method="_on_boton_2_pressed"]
 [connection signal="pressed" from="back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="BotonGranero" to="." method="_on_boton_granero_pressed"]

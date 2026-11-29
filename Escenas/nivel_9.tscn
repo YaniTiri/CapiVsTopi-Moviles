@@ -2,13 +2,14 @@
 
 [ext_resource type="Script" uid="uid://dkoh31j10h606" path="res://Escenas/nivel_1.gd" id="1_rtaao"]
 [ext_resource type="PackedScene" uid="uid://bu3whdy7d7mwu" path="res://Escenas/planta_arandanos.tscn" id="2_rtaao"]
-[ext_resource type="Texture2D" uid="uid://ddqntp6ieq2jv" path="res://Assets/BG_1.png" id="3_u25nh"]
+[ext_resource type="Texture2D" uid="uid://dkrkjq3kkdrtm" path="res://Assets/BG_1.png" id="3_u25nh"]
 [ext_resource type="PackedScene" uid="uid://cxw065dy06eeb" path="res://Escenas/capi.tscn" id="4_u34fu"]
 [ext_resource type="Script" uid="uid://b0tel4kbcad6i" path="res://Escenas/spawner_topos.gd" id="5_osw8g"]
 [ext_resource type="PackedScene" uid="uid://duenmj8ivln36" path="res://Escenas/mundoHuerta_prueba.tscn" id="6_cliv1"]
-[ext_resource type="FontFile" uid="uid://b3wff4tgo2anj" path="res://tipografias/LuckiestGuy-Regular.ttf" id="7_64hch"]
+[ext_resource type="FontFile" uid="uid://dt26tqnbpbtxh" path="res://tipografias/LuckiestGuy-Regular.ttf" id="7_64hch"]
 [ext_resource type="LabelSettings" uid="uid://npsdjyyktbs6" path="res://tipografias/mensajes_label_settings.tres" id="8_1ugrd"]
 [ext_resource type="AudioStream" uid="uid://dssi5ujqrsper" path="res://musica_sfx/nivel7.mp3" id="9_rtaao"]
+[ext_resource type="PackedScene" uid="uid://b3rnvlcinjhkr" path="res://Escenas/canasta_cosecha.tscn" id="10_fucqt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mbn1r"]
 
@@ -18,8 +19,8 @@ size = Vector2(20, 46.326576)
 [node name="Nivel9" type="Node2D" unique_id=2084416755]
 script = ExtResource("1_rtaao")
 numero_de_nivel = 9
-topos_a_derrotar = 28
-tiempo_huerta = 20.0
+topos_a_derrotar = 45
+tiempo_huerta = 12.0
 siguiente_escena = "uid://m5r3oj6chmha"
 planta_nivel = ExtResource("2_rtaao")
 
@@ -87,3 +88,6 @@ autoplay = true
 position = Vector2(993.99994, 875.00006)
 scale = Vector2(100.29195, -9.497181)
 shape = SubResource("RectangleShape2D_rtaao")
+
+[node name="CanastaCosecha" parent="." unique_id=562744791 instance=ExtResource("10_fucqt")]
+position = Vector2(117, 760)

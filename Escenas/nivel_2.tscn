@@ -9,6 +9,7 @@
 [ext_resource type="FontFile" uid="uid://dt26tqnbpbtxh" path="res://tipografias/LuckiestGuy-Regular.ttf" id="6_wm566"]
 [ext_resource type="LabelSettings" uid="uid://npsdjyyktbs6" path="res://tipografias/mensajes_label_settings.tres" id="7_ypue5"]
 [ext_resource type="AudioStream" uid="uid://d4cxkvxc43nmd" path="res://musica_sfx/nivel_2.mp3" id="8_5us05"]
+[ext_resource type="PackedScene" uid="uid://b3rnvlcinjhkr" path="res://Escenas/canasta_cosecha.tscn" id="10_jtfu3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mbn1r"]
 
@@ -18,7 +19,7 @@ size = Vector2(20, 46.326576)
 [node name="Nivel2" type="Node2D" unique_id=2084416755]
 script = ExtResource("1_mbn1r")
 numero_de_nivel = 2
-topos_a_derrotar = 7
+topos_a_derrotar = 10
 tiempo_huerta = 25.0
 siguiente_escena = "uid://bbexr3g21btdv"
 planta_nivel = ExtResource("2_udchn")
@@ -86,3 +87,6 @@ autoplay = true
 position = Vector2(993.99994, 875.00006)
 scale = Vector2(100.29195, -9.497181)
 shape = SubResource("RectangleShape2D_udchn")
+
+[node name="CanastaCosecha" parent="." unique_id=562744791 instance=ExtResource("10_jtfu3")]
+position = Vector2(117, 760)
