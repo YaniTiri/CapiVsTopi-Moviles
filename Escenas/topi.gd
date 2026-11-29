@@ -41,6 +41,9 @@ func _ready() -> void: #Con esto nuevo bajan tomando en cuenta las parcelas y se
 		velocidad_actual = -80.0
 		$AnimationPlayer.play("topi_camina")
 		
+	if has_node("GestorDeHp"):
+		$GestorDeHp.max_hp = vida
+		$GestorDeHp.actual_hp = vida		
 
 
 func _physics_process(delta: float) -> void:
