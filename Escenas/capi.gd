@@ -29,8 +29,9 @@ func _ready() -> void:
 	pass
 	
 
-func _process(delta: float) -> void:
-  # --- 1. MOVIMIENTO ARRIBA Y ABAJO ENTRE CARRILES ---
+
+func _process(_delta: float) -> void:
+	# --- 1. MOVIMIENTO ARRIBA Y ABAJO ENTRE CARRILES ---
 	if Input.is_action_just_pressed("arriba"):
 		if indice_carril_actual > 0:
 			indice_carril_actual -= 1
@@ -40,8 +41,8 @@ func _process(delta: float) -> void:
 
 	# Suavizado de posición vertical con tipado estático
 	var target_y: float = carriles_y[indice_carril_actual]
-	global_position.y = lerp(global_position.y, target_y, velocidad_cambio_carril * delta)
-  
+	global_position.y = lerp(global_position.y, target_y, velocidad_cambio_carril * _delta)
+
 	# --- 2. AGACHARSE ---
 	if Input.is_action_pressed("agachado"):
 		if !esta_agachado:
@@ -79,7 +80,8 @@ func _on_area_vision_body_exited(body: Node2D) -> void:
 
 func _on_timer_disparo_timeout() -> void:
 	pass
-	
+
+
 func disparar() -> void:
 	animation_player.play("capi_disparando")
 	if disparo_capi != null:

@@ -1,46 +1,122 @@
 extends CanvasLayer
 
-# Imagen del cartel (verificá la ruta: clic derecho en el archivo -> Copiar ruta)
 const TEXTURA_PRECIO = preload("res://Escenas/assets/Pantalla_Flotante/Boton_precios.png")
 
-# Tamaño único para todos los carteles de precio
-const TAMANO_CARTEL = Vector2(300, 120)
+# Tamaño de los carteles de precio
+const TAMANO_CARTEL = Vector2(260, 85)
 
-@onready var label_monedas: Label = $Sprite2D/Label
+# Ajuste del botón de Navidad
+const TAMANO_BOTON_NAVIDAD = Vector2(240, 80)
+const POSICION_BOTON_NAVIDAD = Vector2(450, 480)
 
-# Buscamos los botones por nombre, así no importa en qué parte del árbol estén
-# (los nombres tienen que ser EXACTAMENTE estos, con sus mayúsculas)
+# Ponelo en true para ver el árbol y las guirnaldas aunque no esté comprado aún
+const MOSTRAR_NAVIDAD_SIEMPRE = true
+
+# Nombres posibles de nodos de guirnaldas/luces en la escena
+const NOMBRES_GUIRNALDAS = [
+	"Guirnaldas",
+	"Guirnalda",
+	"GuirnaldasTecho",
+	"GuirnaldaTecho",
+	"LucesTecho",
+	"LucesNavidad",
+	"Luces",
+]
+
+@onready var label_monedas: Label = find_child("Label", true, false) as Label
+
 @onready var boton_repisa: Button = find_child("Boton_repisa", true, false) as Button
 @onready var boton_sillon: Button = find_child("Boton_sillon", true, false) as Button
 @onready var boton_libros: Button = find_child("Boton_libros", true, false) as Button
 @onready var boton_maceta: Button = find_child("Boton_Maceta", true, false) as Button
 @onready var boton_chimenea: Button = find_child("Boton_adornochimenea", true, false) as Button
-@onready var boton_mesa: Button = find_child("Boton_mesa1", true, false) as Button
+@onready var boton_navidad: Button = find_child("Boton_navidad", true, false) as Button
 
-# Referencia al botón de cerrar
-@onready var boton_cerrar: Button = $Cerrar
+@onready var visual_navidad: CanvasItem = find_child("Navidad", true, false) as CanvasItem
+@onready var boton_cerrar: Button = find_child("Cerrar", true, false) as Button
+
+var _guirnaldas_nodos: Array[CanvasItem] = []
+var _tween_arbol: Tween
+var _tween_guirnaldas: Tween
+
+
+func _obtener_monedas() -> int:
+	if "monedas" in GameManager:
+		return int(GameManager.monedas)
+	if "tickets" in GameManager:
+		return int(GameManager.tickets)
+	return 0
+
+
+func _asignar_monedas(valor: int) -> void:
+	if "monedas" in GameManager:
+		GameManager.monedas = valor
+	elif "tickets" in GameManager:
+		GameManager.tickets = valor
 
 
 func _ready() -> void:
-	# Monedas de prueba
-	GameManager.monedas = 300
-
+	_buscar_guirnaldas()
 	conectar_botones()
 	aplicar_estilo_a_botones()
 	actualizar_interfaz()
 
-	# Esperamos un frame y volvemos a fijar el tamaño para que nada lo pise
 	await get_tree().process_frame
 	for btn in obtener_botones():
-		if btn:
+		if is_instance_valid(btn):
 			btn.size = TAMANO_CARTEL
+	_aplicar_ajuste_boton_navidad()
+
+
+func _buscar_guirnaldas() -> void:
+	_guirnaldas_nodos.clear()
+	for nombre in NOMBRES_GUIRNALDAS:
+		var nodo := find_child(nombre, true, false) as CanvasItem
+		if nodo != null and not _guirnaldas_nodos.has(nodo):
+			_guirnaldas_nodos.append(nodo)
+
+
+func _actualizar_animacion_luces(activa: bool) -> void:
+	if _tween_arbol != null and _tween_arbol.is_valid():
+		_tween_arbol.kill()
+	if _tween_guirnaldas != null and _tween_guirnaldas.is_valid():
+		_tween_guirnaldas.kill()
+
+	if visual_navidad != null and is_instance_valid(visual_navidad):
+		if activa:
+			visual_navidad.modulate = Color(1.0, 1.0, 1.0, 1.0)
+			_tween_arbol = create_tween().set_loops()
+			_tween_arbol.tween_property(visual_navidad, "modulate", Color(1.22, 1.18, 1.02, 1.0), 0.75).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			_tween_arbol.tween_property(visual_navidad, "modulate", Color(0.95, 0.96, 1.05, 1.0), 0.75).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		else:
+			visual_navidad.modulate = Color.WHITE
+
+	for g in _guirnaldas_nodos:
+		if is_instance_valid(g):
+			g.visible = activa
+
+	if activa and not _guirnaldas_nodos.is_empty():
+		_tween_guirnaldas = create_tween().set_loops()
+		for i in range(_guirnaldas_nodos.size()):
+			var g := _guirnaldas_nodos[i]
+			if not is_instance_valid(g):
+				continue
+			g.modulate = Color.WHITE
+			_tween_guirnaldas.parallel().tween_property(g, "modulate", Color(1.28, 1.15, 0.95, 1.0), 0.65).set_delay(i * 0.25).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			_tween_guirnaldas.parallel().tween_property(g, "modulate", Color(0.92, 0.95, 1.12, 1.0), 0.65).set_delay(0.65 + i * 0.25).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
 func obtener_botones() -> Array:
-	return [boton_repisa, boton_sillon, boton_libros, boton_maceta, boton_chimenea, boton_mesa]
+	return [
+		boton_repisa,
+		boton_sillon,
+		boton_libros,
+		boton_maceta,
+		boton_chimenea,
+		boton_navidad,
+	]
 
 
-# Conecta las señales por código (si ya estaban conectadas desde el editor, no las duplica)
 func conectar_botones() -> void:
 	var conexiones = [
 		[boton_sillon, _on_botonsillon_pressed],
@@ -48,7 +124,7 @@ func conectar_botones() -> void:
 		[boton_libros, _on_botonlibros_pressed],
 		[boton_maceta, _on_botonmaceta_pressed],
 		[boton_chimenea, _on_botonadornochimenea_pressed],
-		[boton_mesa, _on_botonmesa1_pressed],
+		[boton_navidad, _on_botonnavidad_pressed],
 	]
 	for par in conexiones:
 		var btn: Button = par[0]
@@ -59,15 +135,18 @@ func conectar_botones() -> void:
 		if not btn.pressed.is_connected(accion):
 			btn.pressed.connect(accion)
 
+	if boton_cerrar != null and not boton_cerrar.pressed.is_connected(_on_cerrar_pressed):
+		boton_cerrar.pressed.connect(_on_cerrar_pressed)
+
 
 func crear_estilo(tinte: Color = Color.WHITE) -> StyleBoxTexture:
 	var estilo = StyleBoxTexture.new()
 	estilo.texture = TEXTURA_PRECIO
-	# Márgenes del 9-slice (grosor del borde de madera)
-	estilo.texture_margin_left = 20
-	estilo.texture_margin_right = 20
-	estilo.texture_margin_top = 20
-	estilo.texture_margin_bottom = 20
+	# Márgenes bajos para no estirar ni duplicar visualmente el recuadro del PNG
+	estilo.texture_margin_left = 8
+	estilo.texture_margin_right = 8
+	estilo.texture_margin_top = 8
+	estilo.texture_margin_bottom = 8
 	estilo.modulate_color = tinte
 	return estilo
 
@@ -77,69 +156,87 @@ func aplicar_estilo_a_botones() -> void:
 		if btn == null:
 			continue
 
-		# Reseteamos lo que pudo quedar de pruebas anteriores
 		btn.custom_minimum_size = Vector2.ZERO
 		btn.scale = Vector2.ONE
 		btn.rotation = 0.0
 		btn.size = TAMANO_CARTEL
 
-		# Que se dibuje por encima de las imágenes de fondo
 		btn.z_index = 10
 		btn.move_to_front()
 
-		# El texto (precio) NO se toca: se usa el que pusiste en cada botón
 		btn.alignment = HORIZONTAL_ALIGNMENT_CENTER
-		btn.clip_text = false
+		btn.clip_text = true
 
-		# Texto grande y legible, igual en todos
-		btn.add_theme_font_size_override("font_size", 40)
+		btn.add_theme_font_size_override("font_size", 32)
 		btn.add_theme_color_override("font_color", Color.WHITE)
 		btn.add_theme_color_override("font_hover_color", Color.WHITE)
 		btn.add_theme_color_override("font_pressed_color", Color.WHITE)
 		btn.add_theme_color_override("font_disabled_color", Color.WHITE)
 		btn.add_theme_color_override("font_outline_color", Color.BLACK)
-		btn.add_theme_constant_override("outline_size", 6)
+		btn.add_theme_constant_override("outline_size", 5)
 
-		# Estilos con la imagen de madera (incluido "disabled" para comprados / sin dinero)
 		btn.add_theme_stylebox_override("normal", crear_estilo())
-		btn.add_theme_stylebox_override("hover", crear_estilo(Color(1.2, 1.2, 1.2)))
-		btn.add_theme_stylebox_override("pressed", crear_estilo(Color(0.8, 0.8, 0.8)))
+		btn.add_theme_stylebox_override("hover", crear_estilo(Color(1.15, 1.15, 1.15)))
+		btn.add_theme_stylebox_override("pressed", crear_estilo(Color(0.85, 0.85, 0.85)))
 		btn.add_theme_stylebox_override("disabled", crear_estilo())
 		btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 
+	_aplicar_ajuste_boton_navidad()
+
+
+func _aplicar_ajuste_boton_navidad() -> void:
+	if boton_navidad == null or not is_instance_valid(boton_navidad):
+		return
+	boton_navidad.icon = null
+	if boton_navidad.text.strip_edges().is_empty():
+		boton_navidad.text = "$100"
+	boton_navidad.clip_text = false
+	boton_navidad.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	boton_navidad.size = Vector2(300, 123)
+	boton_navidad.position = POSICION_BOTON_NAVIDAD
+	boton_navidad.add_theme_font_size_override("font_size", 32)
 
 func actualizar_interfaz() -> void:
+	var saldo := _obtener_monedas()
 	if label_monedas:
-		label_monedas.text = str(GameManager.monedas)
+		label_monedas.text = str(saldo)
 
-	actualizar_estado_boton(boton_repisa, "repisa_casa")
-	actualizar_estado_boton(boton_sillon, "sillon_casa")
-	actualizar_estado_boton(boton_libros, "libros_casa")
-	actualizar_estado_boton(boton_maceta, "macetas_casa")
-	actualizar_estado_boton(boton_chimenea, "chimenea_casa")
-	actualizar_estado_boton(boton_mesa, "mesa_casa")
+	actualizar_estado_boton(boton_repisa, "repisa_casa", saldo)
+	actualizar_estado_boton(boton_sillon, "sillon_casa", saldo)
+	actualizar_estado_boton(boton_libros, "libros_casa", saldo)
+	actualizar_estado_boton(boton_maceta, "macetas_casa", saldo)
+	actualizar_estado_boton(boton_chimenea, "chimenea_casa", saldo)
+
+	var comprado_navidad: bool = bool(GameManager.mejoras_desbloqueadas.get("navidad_casa", false))
+	actualizar_estado_boton(boton_navidad, "navidad_casa", saldo)
+
+	var mostrar_navidad: bool = MOSTRAR_NAVIDAD_SIEMPRE or comprado_navidad
+	if visual_navidad != null:
+		visual_navidad.visible = mostrar_navidad
+
+	_actualizar_animacion_luces(mostrar_navidad)
+	_aplicar_ajuste_boton_navidad()
 
 
-func actualizar_estado_boton(boton: Button, clave_mejora: String) -> void:
-	if not boton: return
+func actualizar_estado_boton(boton: Button, clave_mejora: String, saldo: int, bloqueado_extra: bool = false) -> void:
+	if not boton:
+		return
 
-	var precio_texto = boton.text.replace("$", "").strip_edges()
+	var precio_texto = boton.text.replace("$", "").replace("monedas", "").replace("moneda", "").strip_edges()
 	var precio = precio_texto.to_int()
 
 	var comprado = GameManager.mejoras_desbloqueadas.get(clave_mejora, false)
-	var sin_dinero = GameManager.monedas < precio
+	var sin_monedas = saldo < precio
 
-	boton.disabled = comprado or sin_dinero
+	boton.disabled = comprado or sin_monedas or bloqueado_extra
 
 	if comprado:
-		boton.self_modulate = Color(1, 1, 1, 0.4)
-	elif sin_dinero:
-		boton.self_modulate = Color(0.8, 0.8, 0.8, 0.7)
+		boton.self_modulate = Color(0.7, 0.7, 0.7, 1.0)
+	elif bloqueado_extra or sin_monedas:
+		boton.self_modulate = Color(0.8, 0.8, 0.8, 1.0)
 	else:
-		boton.self_modulate = Color(1, 1, 1, 1)
+		boton.self_modulate = Color.WHITE
 
-
-# --- ACCIONES DE COMPRA ---
 
 func _on_botonsillon_pressed() -> void:
 	comprar_item(boton_sillon, "sillon_casa")
@@ -156,19 +253,22 @@ func _on_botonmaceta_pressed() -> void:
 func _on_botonadornochimenea_pressed() -> void:
 	comprar_item(boton_chimenea, "chimenea_casa")
 
-func _on_botonmesa1_pressed() -> void:
-	comprar_item(boton_mesa, "mesa_casa")
+func _on_botonnavidad_pressed() -> void:
+	comprar_item(boton_navidad, "navidad_casa")
 
 
 func comprar_item(boton: Button, clave_mejora: String) -> void:
-	var precio = boton.text.replace("$", "").strip_edges().to_int()
+	if boton == null:
+		return
 
-	if GameManager.monedas >= precio:
-		GameManager.monedas -= precio
+	var precio = boton.text.replace("$", "").replace("monedas", "").replace("moneda", "").strip_edges().to_int()
+	var saldo := _obtener_monedas()
+
+	if saldo >= precio:
+		_asignar_monedas(saldo - precio)
 		GameManager.mejoras_desbloqueadas[clave_mejora] = true
 		actualizar_interfaz()
 
 
-# --- FUNCIÓN PARA CERRAR LA PANTALLA FLOTANTE ---
 func _on_cerrar_pressed() -> void:
 	queue_free()
