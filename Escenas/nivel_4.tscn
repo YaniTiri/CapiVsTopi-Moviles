@@ -92,4 +92,5 @@ scale = Vector2(100.29195, -9.497181)
 shape = SubResource("RectangleShape2D_km1yh")
 
 [node name="CanastaCosecha" parent="." unique_id=562744791 instance=ExtResource("9_km1yh")]
+z_index = 30
 position = Vector2(117, 760)
