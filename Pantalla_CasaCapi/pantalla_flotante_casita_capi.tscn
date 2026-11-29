@@ -9,7 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://cu2hymss5ww0j" path="res://Escenas/assets/Pantalla_Flotante/Libros.png" id="4_6vrwm"]
 [ext_resource type="Texture2D" uid="uid://cvw0d7hw51h8t" path="res://Escenas/assets/Pantalla_Flotante/maceta.png" id="5_8rbqw"]
 [ext_resource type="Texture2D" uid="uid://cdwx8pklq6cht" path="res://Escenas/assets/Pantalla_Flotante/Adorno chimenea.png" id="6_hfg0x"]
-[ext_resource type="Texture2D" uid="uid://ckefj0m4iklnp" path="res://Escenas/assets/Pantalla_Flotante/Mesa 1.png" id="7_c1d8p"]
 [ext_resource type="Texture2D" uid="uid://bykvn8rsp2x4u" path="res://Assets/UIoleada_topos.png" id="12_4iunj"]
 [ext_resource type="Texture2D" uid="uid://biex0m7e3gxi1" path="res://Escenas/assets/Pantalla_Flotante/arbol de navidad y luces.png" id="12_wx708"]
 
@@ -28,9 +27,6 @@ texture = ExtResource("3_c1d8p")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n0eh7"]
 texture = ExtResource("3_c1d8p")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u8l54"]
-texture = ExtResource("3_c1d8p")
-
 [node name="Pantalla_Flotante_CasitaCapi" type="CanvasLayer" unique_id=1689909695]
 script = ExtResource("1_6vrwm")
 
@@ -45,7 +41,6 @@ offset_left = 636.00006
 offset_top = 407.00003
 offset_right = 985.00006
 offset_bottom = 538.0
-scale = Vector2(0.7834751, 0.73297817)
 text = "$100"
 icon = ExtResource("3_c1d8p")
 
@@ -155,28 +150,6 @@ offset_right = 1261.0
 offset_bottom = 868.0
 scale = Vector2(0.30720785, 0.30700213)
 texture = ExtResource("6_hfg0x")
-
-[node name="Boton_mesa1" type="Button" parent="TextureRect" unique_id=1332047400]
-visible = false
-layout_mode = 0
-offset_left = 732.0
-offset_top = 484.0
-offset_right = 1469.0
-offset_bottom = 507.0
-scale = Vector2(0.41743228, 2.8470109)
-theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxTexture_u8l54")
-text = "$250"
-
-[node name="Mesa1" type="TextureRect" parent="TextureRect" unique_id=1749583420]
-visible = false
-layout_mode = 0
-offset_left = 744.0
-offset_top = 616.2
-offset_right = 1481.0
-offset_bottom = 1102.2
-scale = Vector2(0.6848963, 0.63942283)
-texture = ExtResource("7_c1d8p")
 
 [node name="Cerrar" type="Button" parent="." unique_id=463170305]
 anchors_preset = -1
