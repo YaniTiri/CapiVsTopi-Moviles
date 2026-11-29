@@ -6,9 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://cxw065dy06eeb" path="res://Escenas/capi.tscn" id="4_06bc6"]
 [ext_resource type="Script" uid="uid://b0tel4kbcad6i" path="res://Escenas/spawner_topos.gd" id="5_hajek"]
 [ext_resource type="PackedScene" uid="uid://duenmj8ivln36" path="res://Escenas/mundoHuerta_prueba.tscn" id="6_xl2eo"]
-[ext_resource type="FontFile" uid="uid://dt26tqnbpbtxh" path="res://tipografias/LuckiestGuy-Regular.ttf" id="7_w8nlb"]
+[ext_resource type="FontFile" uid="uid://b3wff4tgo2anj" path="res://tipografias/LuckiestGuy-Regular.ttf" id="7_w8nlb"]
 [ext_resource type="LabelSettings" uid="uid://npsdjyyktbs6" path="res://tipografias/mensajes_label_settings.tres" id="8_54ncu"]
-[ext_resource type="AudioStream" uid="uid://d4cxkvxc43nmd" path="res://musica_sfx/nivel_2.mp3" id="9_boeo8"]
+[ext_resource type="AudioStream" uid="uid://i3phwtnm1m2" path="res://musica_sfx/nivel4.mp3" id="9_2hg6n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mbn1r"]
 
@@ -76,7 +76,7 @@ debug_color = Color(0.660971, 0, 0.36298633, 0.41960785)
 [node name="capavictoria" type="CanvasLayer" parent="." unique_id=2120758840]
 
 [node name="Nivel2" type="AudioStreamPlayer" parent="." unique_id=293497026]
-stream = ExtResource("9_boeo8")
+stream = ExtResource("9_2hg6n")
 volume_db = -10.0
 autoplay = true
 

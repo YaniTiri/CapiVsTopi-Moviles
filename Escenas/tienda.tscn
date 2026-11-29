@@ -2,22 +2,22 @@
 
 [ext_resource type="Script" uid="uid://e4alhvcp1qsc" path="res://Escenas/puntaje_prov.gd" id="1_50q1o"]
 [ext_resource type="Script" uid="uid://jt2ywyx36jo" path="res://Escenas/tienda.gd" id="1_a2w3w"]
-[ext_resource type="Texture2D" uid="uid://6uy0bhc3s0qc" path="res://Assets/UImonedas.png" id="2_7flnv"]
+[ext_resource type="Texture2D" uid="uid://c1li1634slr7n" path="res://Assets/UImonedas.png" id="2_7flnv"]
 [ext_resource type="Texture2D" uid="uid://cnae6c816j6kq" path="res://Assets/tienda_sinLetras_niBotones.jpg" id="2_lvtqr"]
-[ext_resource type="FontFile" uid="uid://dt26tqnbpbtxh" path="res://tipografias/LuckiestGuy-Regular.ttf" id="3_a2w3w"]
+[ext_resource type="FontFile" uid="uid://b3wff4tgo2anj" path="res://tipografias/LuckiestGuy-Regular.ttf" id="3_a2w3w"]
 [ext_resource type="LabelSettings" uid="uid://ycdmqo4jip2u" path="res://tipografias/ui_settings.tres" id="4_lpnfq"]
 [ext_resource type="Texture2D" uid="uid://cxuwudpudawuu" path="res://Assets/botonCanion.png" id="7_56r47"]
-[ext_resource type="Texture2D" uid="uid://cnesmpguoip7n" path="res://botones/siguiente_nivel.png" id="7_lpnfq"]
+[ext_resource type="Texture2D" uid="uid://de64kp5d23a8n" path="res://botones/siguiente_nivel.png" id="7_lpnfq"]
 [ext_resource type="Texture2D" uid="uid://bfdhkjddup50i" path="res://Assets/botonSuperSemillas.png" id="8_lvtqr"]
-[ext_resource type="Texture2D" uid="uid://bay80kd4qrg7h" path="res://Assets/botonescudo.png" id="9_56r47"]
+[ext_resource type="Texture2D" uid="uid://bqy00nrhf00n8" path="res://Assets/botonescudo.png" id="9_56r47"]
 [ext_resource type="Texture2D" uid="uid://fanac0snt82v" path="res://Assets/boton_pocion.png" id="10_ff4dl"]
-[ext_resource type="AudioStream" uid="uid://cco0oaklf7f7r" path="res://musica_sfx/musica_menu.mp3" id="11_lvtqr"]
 [ext_resource type="Texture2D" uid="uid://5306muwl2t33" path="res://Assets/boton_piedra.png" id="11_rdg4m"]
 [ext_resource type="Texture2D" uid="uid://cph11wk71q3e4" path="res://Assets/boton_bomba2.png" id="12_kunri"]
 [ext_resource type="Texture2D" uid="uid://bdefw5fo2lcdi" path="res://Assets/boton_agua.png" id="13_3prwk"]
 [ext_resource type="Texture2D" uid="uid://bjvf6roqkss7i" path="res://Assets/boton_ametralladora.png" id="13_rdg4m"]
 [ext_resource type="Texture2D" uid="uid://dmqcorjfnxqve" path="res://Assets/boton_aceite.png" id="14_en37h"]
 [ext_resource type="Texture2D" uid="uid://ch32gvgscb5dr" path="res://Assets/boton_azucar.png" id="15_wyyaq"]
+[ext_resource type="AudioStream" uid="uid://bia3qkjnjq7nu" path="res://musica_sfx/musica_para_la tienda.mp3" id="18_rdg4m"]
 
 [node name="Tienda" type="Node2D" unique_id=727019992]
 script = ExtResource("1_a2w3w")
@@ -239,7 +239,7 @@ offset_bottom = 152.0
 texture_normal = ExtResource("7_lpnfq")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1632587822]
-stream = ExtResource("11_lvtqr")
+stream = ExtResource("18_rdg4m")
 volume_db = -5.0
 autoplay = true
 
