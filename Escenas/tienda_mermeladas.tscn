@@ -1,0 +1,234 @@
+[gd_scene format=3 uid="uid://kci6ai4062vi"]
+
+[ext_resource type="Script" uid="uid://bsr14ydlm8ad3" path="res://Escenas/tienda_mermeladas.gd" id="1_7rlrh"]
+[ext_resource type="Texture2D" uid="uid://cmsqj81cohnxl" path="res://Assets/tiendaMermeladas_bg.png" id="1_x8p45"]
+[ext_resource type="Texture2D" uid="uid://ce2i0ntbnq1dd" path="res://Assets/UI_tickets_deco.png" id="2_bxyfr"]
+[ext_resource type="LabelSettings" uid="uid://ycdmqo4jip2u" path="res://tipografias/ui_settings.tres" id="3_bxyfr"]
+[ext_resource type="LabelSettings" uid="uid://b1awagy0mk5j0" path="res://tipografias/semillasHUD_settings.tres" id="3_y7nfa"]
+[ext_resource type="Texture2D" uid="uid://bqhk4mhl8sxsg" path="res://Assets/boton_vender.png" id="4_siy73"]
+
+[node name="TiendaMermeladas" type="Node2D" unique_id=1313430762]
+script = ExtResource("1_7rlrh")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1888575886]
+offset_left = -5.0
+offset_right = 2747.0
+offset_bottom = 1536.0
+scale = Vector2(0.705, 0.705)
+size_flags_horizontal = 4
+texture = ExtResource("1_x8p45")
+
+[node name="Button" type="Button" parent="." unique_id=670327896]
+modulate = Color(1, 1, 1, 0)
+offset_left = 1556.0
+offset_top = 109.0
+offset_right = 1564.0
+offset_bottom = 117.0
+scale = Vector2(13.36, 13.36)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=321738620]
+position = Vector2(164.00024, 92)
+scale = Vector2(0.8000003, 0.8000003)
+texture = ExtResource("2_bxyfr")
+
+[node name="Label" type="Label" parent="Sprite2D" unique_id=501196102]
+offset_left = 12.499689
+offset_top = -24.999987
+offset_right = 78.49969
+offset_bottom = 11.000013
+text = "000"
+label_settings = ExtResource("3_bxyfr")
+
+[node name="Elaborado_1" type="TextureButton" parent="." unique_id=264884823]
+offset_left = 401.0
+offset_top = 420.0
+offset_right = 762.0
+offset_bottom = 535.0
+scale = Vector2(0.7, 0.7)
+texture_normal = ExtResource("4_siy73")
+
+[node name="Label" type="Label" parent="Elaborado_1" unique_id=263776005]
+layout_mode = 0
+offset_left = 77.14285
+offset_top = 31.42857
+offset_right = 117.14285
+offset_bottom = 54.42857
+label_settings = ExtResource("3_y7nfa")
+
+[node name="Elaborado_2" type="TextureButton" parent="." unique_id=1649976180]
+offset_left = 702.0
+offset_top = 420.0
+offset_right = 1063.0
+offset_bottom = 535.0
+scale = Vector2(0.7, 0.7)
+texture_normal = ExtResource("4_siy73")
+
+[node name="Label" type="Label" parent="Elaborado_2" unique_id=714546568]
+layout_mode = 0
+offset_left = 77.14285
+offset_top = 31.42857
+offset_right = 117.14285
+offset_bottom = 54.42857
+label_settings = ExtResource("3_y7nfa")
+
+[node name="Elaborado_3" type="TextureButton" parent="." unique_id=1008170041]
+offset_left = 997.99994
+offset_top = 420.0
+offset_right = 1359.0
+offset_bottom = 535.0
+scale = Vector2(0.7, 0.7)
+texture_normal = ExtResource("4_siy73")
+
+[node name="Label" type="Label" parent="Elaborado_3" unique_id=99792478]
+layout_mode = 0
+offset_left = 77.14285
+offset_top = 31.42857
+offset_right = 117.14285
+offset_bottom = 54.42857
+label_settings = ExtResource("3_y7nfa")
+
+[node name="Elaborado_4" type="TextureButton" parent="." unique_id=422410498]
+offset_left = 1284.0
+offset_top = 420.0
+offset_right = 1645.0
+offset_bottom = 535.0
+scale = Vector2(0.7, 0.7)
+texture_normal = ExtResource("4_siy73")
+
+[node name="Label" type="Label" parent="Elaborado_4" unique_id=1451215832]
+layout_mode = 0
+offset_left = 77.14285
+offset_top = 31.42857
+offset_right = 117.14285
+offset_bottom = 54.42857
+label_settings = ExtResource("3_y7nfa")
+
+[node name="Elaborado_5" type="TextureButton" parent="." unique_id=760451783]
+offset_left = 1290.0
+offset_top = 953.99994
+offset_right = 1651.0
+offset_bottom = 1069.0
+scale = Vector2(0.72, 0.72)
+texture_normal = ExtResource("4_siy73")
+
+[node name="Label" type="Label" parent="Elaborado_5" unique_id=1245580982]
+layout_mode = 0
+offset_left = 77.14285
+offset_top = 31.42857
+offset_right = 117.14285
+offset_bottom = 54.42857
+label_settings = ExtResource("3_y7nfa")
+
+[node name="Elaborado_6" type="TextureButton" parent="." unique_id=26042989]
+offset_left = 401.0
+offset_top = 688.99994
+offset_right = 762.0
+offset_bottom = 803.99994
+scale = Vector2(0.7, 0.7)
+texture_normal = ExtResource("4_siy73")
+
+[node name="Label" type="Label" parent="Elaborado_6" unique_id=858328313]
+layout_mode = 0
+offset_left = 77.14285
+offset_top = 31.42857
+offset_right = 117.14285
+offset_bottom = 54.42857
+label_settings = ExtResource("3_y7nfa")
+
+[node name="Elaborado_7" type="TextureButton" parent="." unique_id=331835409]
+offset_left = 698.0
+offset_top = 689.0
+offset_right = 1059.0
+offset_bottom = 804.0
+scale = Vector2(0.7, 0.7)
+texture_normal = ExtResource("4_siy73")
+
+[node name="Label" type="Label" parent="Elaborado_7" unique_id=1984761369]
+layout_mode = 0
+offset_left = 77.14285
+offset_top = 31.42857
+offset_right = 117.14285
+offset_bottom = 54.42857
+label_settings = ExtResource("3_y7nfa")
+
+[node name="Elaborado_8" type="TextureButton" parent="." unique_id=1649064778]
+offset_left = 997.0
+offset_top = 689.0
+offset_right = 1358.0
+offset_bottom = 804.0
+scale = Vector2(0.7, 0.7)
+texture_normal = ExtResource("4_siy73")
+
+[node name="Label" type="Label" parent="Elaborado_8" unique_id=623583646]
+layout_mode = 0
+offset_left = 77.14285
+offset_top = 31.42857
+offset_right = 117.14285
+offset_bottom = 54.42857
+label_settings = ExtResource("3_y7nfa")
+
+[node name="Elaborado_9" type="TextureButton" parent="." unique_id=1240147875]
+offset_left = 1288.0
+offset_top = 688.0
+offset_right = 1649.0
+offset_bottom = 803.0
+scale = Vector2(0.7, 0.7)
+texture_normal = ExtResource("4_siy73")
+
+[node name="Label" type="Label" parent="Elaborado_9" unique_id=1146861088]
+layout_mode = 0
+offset_left = 77.14285
+offset_top = 31.42857
+offset_right = 117.14285
+offset_bottom = 54.42857
+label_settings = ExtResource("3_y7nfa")
+
+[node name="Elaborado_10" type="TextureButton" parent="." unique_id=1162381555]
+offset_left = 405.0
+offset_top = 948.99994
+offset_right = 766.0
+offset_bottom = 1064.0
+scale = Vector2(0.7, 0.7)
+texture_normal = ExtResource("4_siy73")
+
+[node name="Label" type="Label" parent="Elaborado_10" unique_id=1572791087]
+layout_mode = 0
+offset_left = 77.14285
+offset_top = 31.42857
+offset_right = 117.14285
+offset_bottom = 54.42857
+label_settings = ExtResource("3_y7nfa")
+
+[node name="Elaborado_11" type="TextureButton" parent="." unique_id=1022738197]
+offset_left = 699.0
+offset_top = 948.99994
+offset_right = 1060.0
+offset_bottom = 1064.0
+scale = Vector2(0.7, 0.7)
+texture_normal = ExtResource("4_siy73")
+
+[node name="Label" type="Label" parent="Elaborado_11" unique_id=1123304345]
+layout_mode = 0
+offset_left = 77.14285
+offset_top = 31.42857
+offset_right = 117.14285
+offset_bottom = 54.42857
+label_settings = ExtResource("3_y7nfa")
+
+[node name="Elaborado_12" type="TextureButton" parent="." unique_id=572792350]
+offset_left = 985.99994
+offset_top = 949.0
+offset_right = 1347.0
+offset_bottom = 1064.0
+scale = Vector2(0.72, 0.72)
+texture_normal = ExtResource("4_siy73")
+
+[node name="Label" type="Label" parent="Elaborado_12" unique_id=344617335]
+layout_mode = 0
+offset_left = 77.14285
+offset_top = 31.42857
+offset_right = 117.14285
+offset_bottom = 54.42857
+label_settings = ExtResource("3_y7nfa")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://duenmj8ivln36" path="res://Escenas/mundoHuerta_prueba.tscn" id="6_61pk4"]
 [ext_resource type="FontFile" uid="uid://dt26tqnbpbtxh" path="res://tipografias/LuckiestGuy-Regular.ttf" id="7_rvef7"]
 [ext_resource type="LabelSettings" uid="uid://npsdjyyktbs6" path="res://tipografias/mensajes_label_settings.tres" id="8_6nye7"]
+[ext_resource type="PackedScene" uid="uid://b3rnvlcinjhkr" path="res://Escenas/canasta_cosecha.tscn" id="9_km1yh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mbn1r"]
 
@@ -89,3 +90,6 @@ autoplay = true
 position = Vector2(993.99994, 875.00006)
 scale = Vector2(100.29195, -9.497181)
 shape = SubResource("RectangleShape2D_km1yh")
+
+[node name="CanastaCosecha" parent="." unique_id=562744791 instance=ExtResource("9_km1yh")]
+position = Vector2(117, 760)

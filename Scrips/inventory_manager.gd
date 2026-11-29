@@ -5,6 +5,7 @@ signal fruto_actualizado(id_fruto: String, nueva_cantidad: int)
 signal tickets_actualizados(nueva_cantidad: int)
 signal decoracion_desbloqueada(id_decoracion: String)
 signal ingrediente_actualizado(id_ingrediente: String, nueva_cantidad: int)
+signal producto_elaborado_actualizado(id_producto: String, nueva_cantidad: int)
 
 #diccionario de los ingredientes comprados para cocinar:
 var ingredientes_cocina: Dictionary={
@@ -94,6 +95,31 @@ func cocinar_ingrediente(id: String, cantidad: int) ->bool:
 		return true
 	return false
 
+# ==============================================================================
+# MÉTODOS DE PRODUCTOS ELABORADOS (Cocina y Venta)
+# ==============================================================================
+func agregar_producto_elaborado(id_producto: String, cantidad: int = 1) -> void:
+	if productos_elaborados.has(id_producto):
+		productos_elaborados[id_producto] += cantidad
+	else:
+		productos_elaborados[id_producto] = cantidad
+	producto_elaborado_actualizado.emit(id_producto, productos_elaborados[id_producto])
+	print("Producto elaborado agregado: ", id_producto)
+
+
+func obtener_cantidad_producto(id_producto: String) -> int:
+	return productos_elaborados.get(id_producto, 0)
+
+
+func vender_producto(id_producto: String, precio_en_tickets: int = 2) -> bool:
+	var actual: int = obtener_cantidad_producto(id_producto)
+	if actual > 0:
+		productos_elaborados[id_producto] -= 1
+		producto_elaborado_actualizado.emit(id_producto, productos_elaborados[id_producto])
+		agregar_tickets(precio_en_tickets)
+		print("Producto vendido: ", id_producto)
+		return true
+	return false
 
 #--------------------------
 #TICKETS PARA DECORACIONES:
