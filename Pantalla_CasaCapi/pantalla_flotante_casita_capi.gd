@@ -187,10 +187,14 @@ func aplicar_estilo_a_botones() -> void:
 func _aplicar_ajuste_boton_navidad() -> void:
 	if boton_navidad == null or not is_instance_valid(boton_navidad):
 		return
-	boton_navidad.size = TAMANO_BOTON_NAVIDAD
+	boton_navidad.icon = null
+	if boton_navidad.text.strip_edges().is_empty():
+		boton_navidad.text = "$100"
+	boton_navidad.clip_text = false
+	boton_navidad.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	boton_navidad.size = Vector2(300, 123)
 	boton_navidad.position = POSICION_BOTON_NAVIDAD
-	boton_navidad.add_theme_font_size_override("font_size", 28)
-
+	boton_navidad.add_theme_font_size_override("font_size", 32)
 
 func actualizar_interfaz() -> void:
 	var saldo := _obtener_monedas()
