@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cxw065dy06eeb" path="res://Escenas/capi.tscn" id="4_2h5yu"]
 [ext_resource type="Script" uid="uid://b0tel4kbcad6i" path="res://Escenas/spawner_topos.gd" id="5_m2rsr"]
 [ext_resource type="PackedScene" uid="uid://duenmj8ivln36" path="res://Escenas/mundoHuerta_prueba.tscn" id="6_boglb"]
-[ext_resource type="FontFile" uid="uid://b3wff4tgo2anj" path="res://tipografias/LuckiestGuy-Regular.ttf" id="7_f1ngb"]
+[ext_resource type="FontFile" uid="uid://dt26tqnbpbtxh" path="res://tipografias/LuckiestGuy-Regular.ttf" id="7_f1ngb"]
 [ext_resource type="LabelSettings" uid="uid://npsdjyyktbs6" path="res://tipografias/mensajes_label_settings.tres" id="8_jq340"]
 [ext_resource type="AudioStream" uid="uid://dssi5ujqrsper" path="res://musica_sfx/nivel7.mp3" id="9_geqae"]
 
@@ -18,8 +18,8 @@ size = Vector2(20, 46.326576)
 [node name="Nivel8" type="Node2D" unique_id=2084416755]
 script = ExtResource("1_geqae")
 numero_de_nivel = 8
-topos_a_derrotar = 25
-tiempo_huerta = 20.0
+topos_a_derrotar = 40
+tiempo_huerta = 12.0
 siguiente_escena = "uid://lpfjybsoy14"
 planta_nivel = ExtResource("2_geqae")
 

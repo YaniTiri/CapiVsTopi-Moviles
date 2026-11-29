@@ -15,9 +15,9 @@ extends Node2D
 # CANTIDADES DE CONSUMIBLES POR COMPRA
 # ==========================================
 @export var pack_vallas_piedra: int = 3
-@export var pack_semillas_poderosas: int = 9
-@export var pack_pociones: int = 3
-@export var pack_bombas: int = 2
+@export var pack_semillas_poderosas: int = 3
+@export var pack_pociones: int = 1
+@export var pack_bombas: int = 1
 
 # ==========================================
 # NIVEL REQUERIDO PARA DESBLOQUEAR MEJORAS:
