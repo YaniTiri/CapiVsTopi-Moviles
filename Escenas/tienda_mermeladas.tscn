@@ -6,6 +6,7 @@
 [ext_resource type="LabelSettings" uid="uid://ycdmqo4jip2u" path="res://tipografias/ui_settings.tres" id="3_bxyfr"]
 [ext_resource type="LabelSettings" uid="uid://b1awagy0mk5j0" path="res://tipografias/semillasHUD_settings.tres" id="3_y7nfa"]
 [ext_resource type="Texture2D" uid="uid://bqhk4mhl8sxsg" path="res://Assets/boton_vender.png" id="4_siy73"]
+[ext_resource type="Texture2D" uid="uid://blxvauircd4hg" path="res://botones/back.png" id="7_7rlrh"]
 
 [node name="TiendaMermeladas" type="Node2D" unique_id=1313430762]
 script = ExtResource("1_7rlrh")
@@ -231,4 +232,12 @@ offset_right = 117.14285
 offset_bottom = 54.42857
 label_settings = ExtResource("3_y7nfa")
 
+[node name="TextureButton" type="TextureButton" parent="." unique_id=546137807]
+offset_left = 6.0
+offset_top = 951.0
+offset_right = 256.0
+offset_bottom = 1079.0
+texture_normal = ExtResource("7_7rlrh")
+
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
