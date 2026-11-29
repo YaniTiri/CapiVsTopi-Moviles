@@ -6,6 +6,8 @@ signal  eliminar_topos_restantes
 var fabrica = FactoryEnemigos.new()
 #NIVEL DE DIFICULTAD
 @export var dificultad_actual = 1
+@export var tiempo_min_topos: float = 4.0
+@export var tiempo_max_topos: float = 5.5
 
 func _ready() -> void:
 	#CONECTAMOS EL TIMER
@@ -14,7 +16,7 @@ func _ready() -> void:
 func _on_timer_timeout() -> void:
 	generar_topo()
 	#GENERAR ALEATORIEDAD PARA EL TIMER
-	var nuevo_tiempo = randf_range(4.0, 6.0)
+	var nuevo_tiempo = randf_range(tiempo_min_topos, tiempo_max_topos)
 	#ASIGNAR EL NUEVO TIEMPO AL RELOJ:
 	$TimerOleada.wait_time = nuevo_tiempo
 	
@@ -24,19 +26,26 @@ func generar_topo() -> void:
 	
 	#SI SE CREO UN ENEMIGO LO UBICAMOS EN LA ESCENA:
 	if nuevo_enemigo != null:
+		# Selección de topos según la dificultad configurada en el Inspector:
+		match dificultad_actual:
+			1:
+				# topo comun
+				nuevo_enemigo.tipo_color = "normal"
+			2:
+				# topos comunes y rápidos
+				var colores_dif_2 = ["normal", "amarillo"]
+				nuevo_enemigo.tipo_color = colores_dif_2.pick_random()
+			3:
+				# topos comunes, rápidos y verdes
+				var colores_dif_3 = ["normal", "amarillo", "verde"]
+				nuevo_enemigo.tipo_color = colores_dif_3.pick_random()
+			4:
+				# topos comunes, rápidos y verdes y bazooka:
+				var colores_dif_4 = ["normal", "amarillo", "verde", "especial"]
+				nuevo_enemigo.tipo_color = colores_dif_4.pick_random()
+			_:
+				nuevo_enemigo.tipo_color = "normal"
 
-		if dificultad_actual == 2:#NUEVO COLORES DE TOPOS
-			# Si es el nivel 2, elige al azar entre verde y amarillo
-			var colores_posibles = ["verde", "amarillo"]
-			nuevo_enemigo.tipo_color = colores_posibles.pick_random()
-		else:
-			# Para cualquier otro nivel (Nivel 1), va el topo normal
-			nuevo_enemigo.tipo_color = "normal"
-		#LO COLOCAMOS DONDE ESTÁ EL MARKER2D
 		nuevo_enemigo.global_position = global_position
-		
-		#Conecta la señal para eliminar topos:
 		eliminar_topos_restantes.connect(nuevo_enemigo.eliminar_todos_los_topos)
-		
-		#LO AGREGAMOS COMO HIJO DEL NIVEL 1
 		get_parent().add_child(nuevo_enemigo)

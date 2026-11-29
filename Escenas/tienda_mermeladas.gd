@@ -1,0 +1,66 @@
+extends Node2D
+var precios_frascos: Dictionary = {
+	"mermelada_tomates": 2,
+	"conserva_tomates": 5,
+	"conserva_berenjenas": 10,
+	"conserva_ajies": 15,
+	"mermelada_uvas": 20,
+	"conserva_maiz": 30,
+	"mermelada_frutillas": 40,
+	"mermelada_moras": 50,
+	"mermelada_calabazas": 60,
+	"mermelada_arandanos": 70,
+	"mermelada_cerezas": 80,
+	"mermelada_fruta_dragon": 100
+}
+
+func _ready() -> void:
+	
+	var lista_claves = precios_frascos.keys()
+	
+	# Botones del 1 al 12:
+	for i in range(lista_claves.size()):
+		var nombre_boton = "Elaborado_" + str(i + 1)
+		var boton: TextureButton = get_node_or_null(nombre_boton)
+		
+		if boton != null:
+			var id_frasco = lista_claves[i]
+			boton.pressed.connect(vender_todo_el_stock.bind(id_frasco))
+			boton.pressed.connect(animar_boton.bind(boton))
+	
+	actualizar_pantalla()
+
+func animar_boton(boton) -> void:
+	create_tween().tween_property(boton, "modulate", Color(1, 1, 1), 0.2).from(Color(1.5, 1.5, 1.5))
+	
+	
+func actualizar_pantalla() -> void:
+	# UI tockets:
+	$Sprite2D/Label.text = str(InventoryManager.tickets_decoracion)
+	
+	#cantidades de cada frasco:
+	var lista_claves = precios_frascos.keys()
+	for i in range(lista_claves.size()):
+		var boton: TextureButton = get_node_or_null("Elaborado_" + str(i + 1))
+		if boton != null:
+			var id_frasco = lista_claves[i]
+			var cantidad: int = InventoryManager.obtener_cantidad_producto(id_frasco)
+			
+			boton.get_node("Label").text = str(cantidad)
+			boton.disabled = (cantidad <= 0)
+
+
+func vender_todo_el_stock(id_frasco: String) -> void:
+	
+	var cantidad: int = InventoryManager.obtener_cantidad_producto(id_frasco)
+	var precio: int = precios_frascos.get(id_frasco, 2)
+	
+	# Vendemos todo el stock y recibimos los tickets:
+	for i in range(cantidad):
+		InventoryManager.vender_producto(id_frasco, precio)
+	
+	actualizar_pantalla()
+
+
+func _on_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://Escenas/mapa.tscn")

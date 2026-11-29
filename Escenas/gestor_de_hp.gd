@@ -27,6 +27,11 @@ func _ready() -> void:
 
 		
 func recibir_danio (dmg: int) -> void:
+		var padre = get_parent()
+		if padre is Capi and padre.esta_agachado:
+			print("¡Capi esquivó el proyectil!")
+			return  # Sale de la función: no baja vida ni emite señales
+		
 		actual_hp -= dmg
 		impacto_recibido.emit (actual_hp)
 		print(get_parent().name, " recibió daño. vida restante : " , actual_hp)
@@ -39,3 +44,17 @@ func recibir_danio (dmg: int) -> void:
 func chequear_muerte() -> void:
 		if actual_hp <=0:
 			muerte.emit()
+			
+func curar(cantidad: int) -> bool:
+	# Si ya tiene la vida llena:
+	if actual_hp >= max_hp:
+		return false
+	
+	actual_hp += cantidad
+	if actual_hp > max_hp:
+		actual_hp = max_hp
+		
+	# Emitimos la señal para curar:
+	impacto_recibido.emit(actual_hp)
+	return true
+	

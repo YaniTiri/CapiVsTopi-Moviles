@@ -4,11 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://dkrkjq3kkdrtm" path="res://Assets/BG_1.png" id="2_6iysm"]
 [ext_resource type="Texture2D" uid="uid://d0ct5tk7oi875" path="res://botones/ir_al_mapa.png" id="3_6iysm"]
 [ext_resource type="Texture2D" uid="uid://uh62tgfekti3" path="res://Assets/nivel_fallado.png" id="3_jwnfd"]
+[ext_resource type="Texture2D" uid="uid://cg4vlibvkmxem" path="res://botones/volver_a_intentar_anuncio.png" id="4_w3kxa"]
 [ext_resource type="LabelSettings" uid="uid://npsdjyyktbs6" path="res://tipografias/mensajes_label_settings.tres" id="5_jwnfd"]
 [ext_resource type="AudioStream" uid="uid://bftj87jqcg02n" path="res://musica_sfx/derrota para capi vs topi.mp3" id="6_bufif"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_greie"]
-load_path = "res://.godot/imported/volver_a_intentar.png-b1d725c0800019c60deea8c36716ccd8.ctex"
 
 [node name="perdiste" type="Control" unique_id=335972566]
 layout_mode = 3
@@ -36,7 +34,7 @@ offset_left = 945.0
 offset_top = 657.0
 offset_right = 1653.0
 offset_bottom = 1009.0
-texture_normal = SubResource("CompressedTexture2D_greie")
+texture_normal = ExtResource("4_w3kxa")
 
 [node name="ir_a_mapa" type="TextureButton" parent="." unique_id=367717119]
 layout_mode = 0

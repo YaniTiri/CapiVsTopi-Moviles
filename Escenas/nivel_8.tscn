@@ -8,14 +8,19 @@
 [ext_resource type="PackedScene" uid="uid://duenmj8ivln36" path="res://Escenas/mundoHuerta_prueba.tscn" id="6_boglb"]
 [ext_resource type="FontFile" uid="uid://dt26tqnbpbtxh" path="res://tipografias/LuckiestGuy-Regular.ttf" id="7_f1ngb"]
 [ext_resource type="LabelSettings" uid="uid://npsdjyyktbs6" path="res://tipografias/mensajes_label_settings.tres" id="8_jq340"]
-[ext_resource type="AudioStream" uid="uid://d4cxkvxc43nmd" path="res://musica_sfx/nivel_2.mp3" id="9_fj4lc"]
+[ext_resource type="AudioStream" uid="uid://dssi5ujqrsper" path="res://musica_sfx/nivel7.mp3" id="9_geqae"]
+[ext_resource type="PackedScene" uid="uid://b3rnvlcinjhkr" path="res://Escenas/canasta_cosecha.tscn" id="10_7aon1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mbn1r"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_geqae"]
+size = Vector2(20, 46.326576)
+
 [node name="Nivel8" type="Node2D" unique_id=2084416755]
 script = ExtResource("1_geqae")
+numero_de_nivel = 8
 topos_a_derrotar = 40
-tiempo_huerta = 20.0
+tiempo_huerta = 12.0
 siguiente_escena = "uid://lpfjybsoy14"
 planta_nivel = ExtResource("2_geqae")
 
@@ -35,7 +40,9 @@ metadata/_edit_lock_ = true
 [node name="SpawnerTopos" type="Marker2D" parent="." unique_id=2042843427]
 position = Vector2(3083, 626)
 script = ExtResource("5_m2rsr")
-dificultad_actual = 2
+dificultad_actual = 3
+tiempo_min_topos = 2.5
+tiempo_max_topos = 3.5
 
 [node name="TimerOleada" type="Timer" parent="SpawnerTopos" unique_id=675300901]
 wait_time = 6.0
@@ -71,6 +78,16 @@ debug_color = Color(0.660971, 0, 0.36298633, 0.41960785)
 [node name="capavictoria" type="CanvasLayer" parent="." unique_id=2120758840]
 
 [node name="Nivel2" type="AudioStreamPlayer" parent="." unique_id=293497026]
-stream = ExtResource("9_fj4lc")
+stream = ExtResource("9_geqae")
 volume_db = -10.0
 autoplay = true
+
+[node name="AreaPiso" type="Area2D" parent="." unique_id=1938740672]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaPiso" unique_id=1716408190]
+position = Vector2(993.99994, 875.00006)
+scale = Vector2(100.29195, -9.497181)
+shape = SubResource("RectangleShape2D_geqae")
+
+[node name="CanastaCosecha" parent="." unique_id=562744791 instance=ExtResource("10_7aon1")]
+position = Vector2(117, 760)

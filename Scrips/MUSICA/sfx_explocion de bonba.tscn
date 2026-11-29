@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c044qqvp26efp"]
+
+[ext_resource type="Script" uid="uid://cjpnp2gif6d52" path="res://Scrips/sfx_explocion_de_bomba.gd" id="1_sr0er"]
+[ext_resource type="AudioStream" uid="uid://ndrixxeylqtu" path="res://sfx/explocion de bomba.wav" id="2_nogfd"]
+
+[node name="Audio manager" type="Node" unique_id=775191141]
+script = ExtResource("1_sr0er")
+
+[node name="explocionaudio" type="AudioStreamPlayer2D" parent="." unique_id=1600245463]
+stream = ExtResource("2_nogfd")

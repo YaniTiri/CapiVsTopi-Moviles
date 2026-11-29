@@ -1,6 +1,7 @@
 extends Node2D
 
 #NIVELES GENERAL
+@export var numero_de_nivel: int = 1
 @export var topos_a_derrotar:int 
 @export var tiempo_huerta: float
 @export_file("*.tscn") var siguiente_escena: String
@@ -15,18 +16,25 @@ var mejora_canion_techo = preload("res://Escenas/canion_techo.tscn")
 #@export var desbloquear_valla: bool = false #NUEVA VARIABLE para desbloquear boton en nivel 2
 
 func _ready() -> void:
+	GameManager.nivel_actual = numero_de_nivel
 	GameManager.topos_muertos_por_nivel = topos_a_derrotar
 	GameManager.actualizar_topos.emit(GameManager.topos_derrotados)
 	GameManager.actualizar_topos.connect(chequear_victoria)
 	GameManager.planta_del_nivel= planta_nivel
+	
 	#if desbloquear_valla: #NUEVO PARA VER LA VALLA
 	#	botones_huerta.get_node("BotonEscudo").show()
 	#else:
 	#	botones_huerta.get_node("BotonEscudo").hide() #NUEVO OCULTAR ESCUDO.NO SE PORQUE APARECE.
 		
 	#PARA PROBAR CAÑON:
-	#GameManager.mejoras_desbloqueadas["canion_techo"] = true
-	#GameManager.mejoras_desbloqueadas["herramienta_escudo"] = true
+	#GameManager.mejoras_desbloqueadas["ametralladora_canion"] = true
+	#GameManager.pociones_curativas = 3
+	#GameManager.actualizar_pociones.emit(GameManager.pociones_curativas)
+	#GameManager.bombas_actuales(2)
+	#GameManager.actualizar_bombas.emit(GameManager.bombas_anti_topos)
+	
+	
 	#Funcion para Instanciar Mejoras de la tienda
 	instanciar_mejoras()
 	
@@ -68,7 +76,7 @@ func fase_huerta (tiempo: float) -> void:
 	await get_tree().create_timer(tiempo).timeout
 
 func fase_oleada (tiempo: float) -> void:
-	mostrar_mensaje("Cuidado que vienen los topos!\n Disparales con la tecla SPACE")
+	mostrar_mensaje("Cuidado que vienen los topos!")
 	spawner_topos.get_node("TimerOleada").start()	
 	await get_tree().create_timer(tiempo).timeout
 	
@@ -87,7 +95,7 @@ func fade_in(nodo: Node, tiempo: float) ->void:
 	
 # por ahora tenemos la mejora del canion en el techo nada mas, aca se instancia:	
 func instanciar_mejoras() -> void:
-	if GameManager.mejoras_desbloqueadas["canion_techo"] == true:
+	if GameManager.mejoras_desbloqueadas["canion_techo"] == true or GameManager.mejoras_desbloqueadas["ametralladora_canion"] == true :
 		var nuevo_canion = mejora_canion_techo.instantiate()
 		#nuevo_canion.global_position = global_position
 		add_child(nuevo_canion)
@@ -100,10 +108,26 @@ func chequear_victoria (topos_muertos: int) -> void:
 		var timer = spawner_topos.get_node("TimerOleada")
 		if timer != null:
 			timer.stop()
+		#LIMPIAR NIVEL:
 		#señal para eliminar topos restantes:
 		spawner_topos.eliminar_topos_restantes.emit()
+		#eliminar balas:
+		get_tree().call_group("balas", "queue_free")
+		get_tree().call_group("balas_topi", "queue_free")
 		#AVISA AL GAME MANAGER CUAL ES EL SIGUIENTE NIVEL:
 		GameManager.ruta_siguiente_nivel = siguiente_escena
 		GameManager.nivel_1_completado = true
+		
+		#registrar nivel avanzado
+		GameManager.nivel_actual = numero_de_nivel
+		GameManager.registrar_nivel_ganado(numero_de_nivel)
+			
+		#POP-UP desbloqueos
+		# Si este nivel tiene DESBLOQUEOS, mostramos el POPUP y esperamos a que se cierre:
+		var texto_premio = GameManager.obtener_premio_nivel(numero_de_nivel)
+		if texto_premio != "":
+			var popup: PopupDesbloqueo = GameManager.mostrar_desbloqueo("¡NUEVO DESBLOQUEO!", texto_premio)
+			await popup.cerrado
+	
 		#SALTAR A PANTALLA DE VICTORIA:
 		get_tree().call_deferred("change_scene_to_file", "res://Escenas/nivel_1_completado.tscn")
