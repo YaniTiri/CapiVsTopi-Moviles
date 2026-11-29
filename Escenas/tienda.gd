@@ -237,3 +237,7 @@ func _on_boton_aceite_pressed() -> void:
 func _on_siguiente_nivel_pressed() -> void:
 	#Pasa al nivel que guardamos en el Game Manager al momento de la victoria anterior
 	get_tree().change_scene_to_file(GameManager.ruta_siguiente_nivel)
+
+
+func _on_texture_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://menu/munu.tscn")
