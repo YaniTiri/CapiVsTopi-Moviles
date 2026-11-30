@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://6esa8ggerhsd"]
 
 [ext_resource type="Script" uid="uid://7qvxj05hf3t0" path="res://Pantalla_CasaCapi/pantalla_flotante_casita_capi.gd" id="1_6vrwm"]
-[ext_resource type="Texture2D" uid="uid://chd0p4uh1pvkq" path="res://Escenas/assets/Pantalla_Flotante/casita_capi_1920x1080.jpg" id="1_uc6eq"]
-[ext_resource type="Texture2D" uid="uid://b681g0h1akrjj" path="res://Escenas/assets/Pantalla_Flotante/Repisa.png" id="2_fxe58"]
-[ext_resource type="Texture2D" uid="uid://8hgqtrshxykm" path="res://Escenas/assets/Pantalla_Flotante/Sillon.png" id="3_5fsmw"]
-[ext_resource type="Texture2D" uid="uid://cu3gw4ptcte13" path="res://Escenas/assets/Pantalla_Flotante/Boton_precios.png" id="3_c1d8p"]
-[ext_resource type="Texture2D" uid="uid://txkanjw5d8lm" path="res://Escenas/assets/Pantalla_Flotante/boton_cerrar.png" id="3_hfg0x"]
-[ext_resource type="Texture2D" uid="uid://cu2hymss5ww0j" path="res://Escenas/assets/Pantalla_Flotante/Libros.png" id="4_6vrwm"]
-[ext_resource type="Texture2D" uid="uid://cvw0d7hw51h8t" path="res://Escenas/assets/Pantalla_Flotante/maceta.png" id="5_8rbqw"]
-[ext_resource type="Texture2D" uid="uid://cdwx8pklq6cht" path="res://Escenas/assets/Pantalla_Flotante/Adorno chimenea.png" id="6_hfg0x"]
-[ext_resource type="Texture2D" uid="uid://bykvn8rsp2x4u" path="res://Assets/UIoleada_topos.png" id="12_4iunj"]
-[ext_resource type="Texture2D" uid="uid://biex0m7e3gxi1" path="res://Escenas/assets/Pantalla_Flotante/arbol de navidad y luces.png" id="12_wx708"]
+[ext_resource type="Texture2D" uid="uid://ti8lylnameoo" path="res://Escenas/assets/Pantalla_Flotante/casita_capi_1920x1080.jpg" id="1_uc6eq"]
+[ext_resource type="Texture2D" uid="uid://b22erma7bb4np" path="res://Escenas/assets/Pantalla_Flotante/Repisa.png" id="2_fxe58"]
+[ext_resource type="Texture2D" uid="uid://ca7fjsiehu621" path="res://Escenas/assets/Pantalla_Flotante/Sillon.png" id="3_5fsmw"]
+[ext_resource type="Texture2D" uid="uid://bjcvnw6ubh4uv" path="res://Escenas/assets/Pantalla_Flotante/Boton_precios.png" id="3_c1d8p"]
+[ext_resource type="Texture2D" uid="uid://glnsyud866h2" path="res://Escenas/assets/Pantalla_Flotante/boton_cerrar.png" id="3_hfg0x"]
+[ext_resource type="Texture2D" uid="uid://cd43kbhm1dgls" path="res://Escenas/assets/Pantalla_Flotante/Libros.png" id="4_6vrwm"]
+[ext_resource type="Texture2D" uid="uid://bjy2m6adiupdi" path="res://Escenas/assets/Pantalla_Flotante/maceta.png" id="5_8rbqw"]
+[ext_resource type="Texture2D" uid="uid://hvjfkb04b28q" path="res://Escenas/assets/Pantalla_Flotante/Adorno chimenea.png" id="6_hfg0x"]
+[ext_resource type="Texture2D" uid="uid://db6ourjk8ufqs" path="res://Assets/UIoleada_topos.png" id="12_4iunj"]
+[ext_resource type="Texture2D" uid="uid://bnoy73icwcg0k" path="res://Escenas/assets/Pantalla_Flotante/arbol de navidad y luces.png" id="12_wx708"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nlpon"]
 texture = ExtResource("3_c1d8p")
@@ -168,3 +168,5 @@ icon = ExtResource("3_hfg0x")
 position = Vector2(931, 135)
 scale = Vector2(1.3399987, 0.8600004)
 texture = ExtResource("12_4iunj")
+
+[connection signal="pressed" from="Cerrar" to="." method="_on_cerrar_pressed"]
