@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dqk8wps22vpb3"]
+
+[ext_resource type="Texture2D" uid="uid://c6w3sqkojet8" path="res://botones/recetas.png" id="1_70h58"]
+[ext_resource type="Script" uid="uid://78o6ayjyrmwp" path="res://Escenas/recetas.gd" id="1_qdyds"]
+[ext_resource type="Texture2D" uid="uid://br6i60rhas048" path="res://botones/boton_salir_x.png" id="3_qs4eo"]
+
+[node name="Recetas" type="Control" unique_id=67345408]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qdyds")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1388806324]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_70h58")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=512125188]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 100.0
+texture_normal = ExtResource("3_qs4eo")
+ignore_texture_size = true
+stretch_mode = 5
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

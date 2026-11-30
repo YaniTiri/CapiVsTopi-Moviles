@@ -6,12 +6,14 @@
 [ext_resource type="Script" uid="uid://d3v40fx6qc7a4" path="res://Scrips/IngredienteArrastrable.gd" id="3_b5anw"]
 [ext_resource type="Script" uid="uid://cupu1t68gdvaa" path="res://Scrips/ZonaOlla.gd" id="3_h561l"]
 [ext_resource type="Texture2D" uid="uid://3bw7uee4usba" path="res://botones/frasco.png" id="4_s4ijj"]
-[ext_resource type="Texture2D" uid="uid://c05aw7o5qleqw" path="res://botones/agua.png" id="6_b5anw"]
+[ext_resource type="Texture2D" uid="uid://crjwyv0oiccd8" path="res://botones/agua.png" id="6_b5anw"]
 [ext_resource type="Texture2D" uid="uid://3sfodvo57f6c" path="res://botones/azucar_sin.png" id="6_xrhem"]
 [ext_resource type="Script" uid="uid://bylbmhsdrggta" path="res://Escenas/CarruselIngredientes.gd" id="8_h561l"]
 [ext_resource type="Texture2D" uid="uid://cpq8ssq4nx638" path="res://botones/redondel_resultado (2).png" id="9_v7c8n"]
 [ext_resource type="Texture2D" uid="uid://dqalokn8frgkl" path="res://botones/back.png" id="10_v7c8n"]
-[ext_resource type="AudioStream" uid="uid://beybsfylqle2d" path="res://musica_sfx/musica de cocina.mp3" id="12_xrhem"]
+[ext_resource type="AudioStream" uid="uid://n2sbqs2w3sb8" path="res://musica_sfx/musica de cocina.mp3" id="12_xrhem"]
+[ext_resource type="Texture2D" uid="uid://bs03jaqs3i62" path="res://botones/libro.png" id="13_3j4mf"]
+[ext_resource type="PackedScene" uid="uid://dqk8wps22vpb3" path="res://Escenas/recetas.tscn" id="14_2xkeu"]
 
 [node name="Control" type="Control" unique_id=1766700942]
 layout_mode = 3
@@ -46,14 +48,37 @@ stretch_mode = 5
 script = ExtResource("3_b5anw")
 id_item = "aceite"
 
-[node name="frasco" type="TextureButton" parent="VBoxContainer" unique_id=90593031]
-custom_minimum_size = Vector2(150, 150)
-layout_mode = 2
-texture_normal = ExtResource("4_s4ijj")
-ignore_texture_size = true
+[node name="BadgeAceite" type="TextureRect" parent="VBoxContainer/aceite" unique_id=1967065258]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.84033614
+anchor_top = 0.18666667
+anchor_right = 0.84033614
+anchor_bottom = 0.18666667
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_v7c8n")
 stretch_mode = 5
-script = ExtResource("3_b5anw")
-id_item = "frasco"
+metadata/_edit_use_anchors_ = true
+
+[node name="LabelAceite" type="Label" parent="VBoxContainer/aceite/BadgeAceite" unique_id=1863636144]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -14.0
+offset_top = -11.5
+offset_right = 14.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="azucar" type="TextureButton" parent="VBoxContainer" unique_id=1838746252]
 custom_minimum_size = Vector2(150, 150)
@@ -63,6 +88,38 @@ ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("3_b5anw")
 
+[node name="BadgeAzucar" type="TextureRect" parent="VBoxContainer/azucar" unique_id=2131723628]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8445378
+anchor_top = 0.18
+anchor_right = 0.8445378
+anchor_bottom = 0.18
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_v7c8n")
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="LabelAzucar" type="Label" parent="VBoxContainer/azucar/BadgeAzucar" unique_id=804012470]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -14.0
+offset_top = -11.5
+offset_right = 14.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="agua" type="TextureButton" parent="VBoxContainer" unique_id=109514666]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
@@ -71,6 +128,47 @@ ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("3_b5anw")
 id_item = "agua"
+
+[node name="BadgeAgua" type="TextureRect" parent="VBoxContainer/agua" unique_id=1297160787]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8487395
+anchor_top = 0.20666666
+anchor_right = 0.8487395
+anchor_bottom = 0.20666666
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_v7c8n")
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="LabelAgua" type="Label" parent="VBoxContainer/agua/BadgeAgua" unique_id=1957691774]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -14.0
+offset_top = -11.5
+offset_right = 14.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="frasco" type="TextureButton" parent="VBoxContainer" unique_id=90593031]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+texture_normal = ExtResource("4_s4ijj")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("3_b5anw")
+id_item = "frasco"
 
 [node name="CarruselFrutas" type="HBoxContainer" parent="VBoxContainer" unique_id=279024382]
 layout_mode = 2
@@ -145,14 +243,6 @@ theme_override_font_sizes/font_size = 22
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="TextureButton" type="TextureButton" parent="." unique_id=79130907]
-layout_mode = 0
-offset_left = 6.0
-offset_top = 951.0
-offset_right = 256.0
-offset_bottom = 1079.0
-texture_normal = ExtResource("10_v7c8n")
-
 [node name="BadgeCantidad" type="TextureRect" parent="." unique_id=1589499536]
 layout_mode = 0
 offset_left = 151.0
@@ -181,4 +271,35 @@ grow_vertical = 2
 stream = ExtResource("12_xrhem")
 autoplay = true
 
+[node name="TextureButton" type="TextureButton" parent="." unique_id=79130907]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 951.0
+offset_right = 256.0
+offset_bottom = 1079.0
+texture_normal = ExtResource("10_v7c8n")
+
+[node name="Libro" type="TextureButton" parent="." unique_id=908097399]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.840625
+anchor_top = 0.5888889
+anchor_right = 0.840625
+anchor_bottom = 0.5888889
+offset_left = -125.0
+offset_top = -125.0
+offset_right = 125.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("13_3j4mf")
+ignore_texture_size = true
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="Recetas" parent="." unique_id=67345408 instance=ExtResource("14_2xkeu")]
+visible = false
+layout_mode = 1
+
 [connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
+[connection signal="pressed" from="Libro" to="." method="_on_libro_pressed"]
