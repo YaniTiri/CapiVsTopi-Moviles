@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://kci6ai4062vi"]
 
-[ext_resource type="Script" uid="uid://bsr14ydlm8ad3" path="res://Escenas/tienda_mermeladas.gd" id="1_7rlrh"]
+[ext_resource type="Script" path="res://Escenas/tienda_mermeladas.gd" id="1_7rlrh"]
 [ext_resource type="Texture2D" uid="uid://cmsqj81cohnxl" path="res://Assets/tiendaMermeladas_bg.png" id="1_x8p45"]
 [ext_resource type="Texture2D" uid="uid://ce2i0ntbnq1dd" path="res://Assets/UI_tickets_deco.png" id="2_bxyfr"]
 [ext_resource type="LabelSettings" uid="uid://ycdmqo4jip2u" path="res://tipografias/ui_settings.tres" id="3_bxyfr"]
 [ext_resource type="LabelSettings" uid="uid://b1awagy0mk5j0" path="res://tipografias/semillasHUD_settings.tres" id="3_y7nfa"]
 [ext_resource type="Texture2D" uid="uid://bqhk4mhl8sxsg" path="res://Assets/boton_vender.png" id="4_siy73"]
-[ext_resource type="Texture2D" uid="uid://blxvauircd4hg" path="res://botones/back.png" id="7_7rlrh"]
+[ext_resource type="Texture2D" uid="uid://dqalokn8frgkl" path="res://botones/back.png" id="7_7rlrh"]
 
 [node name="TiendaMermeladas" type="Node2D" unique_id=1313430762]
 script = ExtResource("1_7rlrh")
