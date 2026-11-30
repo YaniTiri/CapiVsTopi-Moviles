@@ -1,19 +1,19 @@
 extends Control
 
-# Tus recetas perfectas
+# Recetas perfectas alineadas con productos_elaborados del inventario
 var recetas = {
-	"mermelada_tomate": { "ingredientes": { "tomates": 10, "azucar": 5, "agua": 2 }, "tiempo_coccion": 10.0 },
-	"mermelada_frutilla": { "ingredientes": { "frutillas": 10, "azucar": 5, "agua": 2 }, "tiempo_coccion": 10.0 },
-	"mermelada_arandano": { "ingredientes": { "arandanos": 15, "azucar": 5, "agua": 2 }, "tiempo_coccion": 10.0 },
-	"mermelada_cereza": { "ingredientes": { "cerezas": 15, "azucar": 6, "agua": 2 }, "tiempo_coccion": 10.0 },
+	"mermelada_tomates": { "ingredientes": { "tomates": 10, "azucar": 5, "agua": 2 }, "tiempo_coccion": 10.0 },
+	"mermelada_frutillas": { "ingredientes": { "frutillas": 10, "azucar": 5, "agua": 2 }, "tiempo_coccion": 10.0 },
+	"mermelada_arandanos": { "ingredientes": { "arandanos": 15, "azucar": 5, "agua": 2 }, "tiempo_coccion": 10.0 },
+	"mermelada_cerezas": { "ingredientes": { "cerezas": 15, "azucar": 6, "agua": 2 }, "tiempo_coccion": 10.0 },
 	"mermelada_fruta_dragon": { "ingredientes": { "fruta_dragon": 5, "azucar": 2, "agua": 1 }, "tiempo_coccion": 10.0 },
-	"mermelada_mora": { "ingredientes": { "moras": 4, "azucar": 2, "agua": 1 }, "tiempo_coccion": 10.0 },
-	"mermelada_uva": { "ingredientes": { "uvas": 4, "azucar": 2, "agua": 1 }, "tiempo_coccion": 10.0 },
-	"mermelada_calabaza": { "ingredientes": { "calabazas": 1, "azucar": 2, "agua": 1 }, "tiempo_coccion": 10.0 },
-	"maiz_tostado": { "ingredientes": { "maices": 5, "aceite": 3, "sal": 1 }, "tiempo_coccion": 10.0 },
-	"salsa_tomate": { "ingredientes": { "tomates": 8, "aceite": 1 }, "tiempo_coccion": 10.0 },
-	"berenjenas_escabeche": { "ingredientes": { "berenjenas": 6, "agua": 3, "vinagre": 2 }, "tiempo_coccion": 10.0 },
-	"conservar_ajies": { "ingredientes": { "ajies": 5, "aceite": 3 }, "tiempo_coccion": 10.0 }
+	"mermelada_moras": { "ingredientes": { "moras": 4, "azucar": 2, "agua": 1 }, "tiempo_coccion": 10.0 },
+	"mermelada_uvas": { "ingredientes": { "uvas": 4, "azucar": 2, "agua": 1 }, "tiempo_coccion": 10.0 },
+	"mermelada_calabazas": { "ingredientes": { "calabazas": 1, "azucar": 2, "agua": 1 }, "tiempo_coccion": 10.0 },
+	"conserva_maiz": { "ingredientes": { "maices": 5, "aceite": 3, "sal": 1 }, "tiempo_coccion": 10.0 },
+	"conserva_tomates": { "ingredientes": { "tomates": 8, "aceite": 1 }, "tiempo_coccion": 10.0 },
+	"conserva_berenjenas": { "ingredientes": { "berenjenas": 6, "agua": 3, "vinagre": 2 }, "tiempo_coccion": 10.0 },
+	"conserva_ajies": { "ingredientes": { "ajies": 5, "aceite": 3 }, "tiempo_coccion": 10.0 }
 }
 
 var contenido_olla: Dictionary = {}
@@ -234,9 +234,12 @@ func _registrar_producto_elaborado(nombre_prod: String) -> void:
 	var inv = get_node_or_null("/root/InventoryManager")
 	if inv == null:
 		inv = get_node_or_null("/root/inventory_manager")
-	if inv != null and "productos_elaborados" in inv:
-		inv.productos_elaborados[nombre_prod] = inv.productos_elaborados.get(nombre_prod, 0) + 1
-
+	if inv != null:
+		if inv.has_method("agregar_producto_elaborado"):
+			inv.agregar_producto_elaborado(nombre_prod, 1)
+		elif "productos_elaborados" in inv:
+			inv.productos_elaborados[nombre_prod] = inv.productos_elaborados.get(nombre_prod, 0) + 1
+			
 func actualizar_panel_cosecha() -> void:
 	if label_cosecha == null:
 		return
@@ -250,6 +253,41 @@ func actualizar_panel_cosecha() -> void:
 
 func _refrescar_contadores() -> void:
 	actualizar_panel_cosecha()
+	actualizar_contadores_insumos()
 	var carrusel = get_tree().current_scene.find_child("CarruselFrutas", true, false)
 	if carrusel and carrusel.has_method("actualizar_contador_actual"):
 		carrusel.actualizar_contador_actual()
+		
+func _obtener_stock_insumo(id_insumo: String) -> int:
+	var total := 0
+	var inv = get_node_or_null("/root/InventoryManager")
+	if inv == null:
+		inv = get_node_or_null("/root/inventory_manager")
+
+	if inv != null:
+		if inv.has_method("obtener_ingredientes"):
+			total = inv.obtener_ingredientes(id_insumo)
+		elif "ingredientes_cocina" in inv:
+			total = inv.ingredientes_cocina.get(id_insumo, 0)
+
+	# Vista previa si está en la olla antes de cocinar
+	if estado == "VACIA":
+		total = max(0, total - contenido_olla.get(id_insumo, 0))
+
+	return total
+
+func actualizar_contadores_insumos() -> void:
+	var escena = get_tree().current_scene
+	if escena == null:
+		return
+
+	var mapa := {
+		"agua": "LabelAgua",
+		"azucar": "LabelAzucar",
+		"aceite": "LabelAceite"
+	}
+
+	for id_insumo in mapa:
+		var lbl: Label = escena.find_child(mapa[id_insumo], true, false)
+		if lbl != null:
+			lbl.text = str(_obtener_stock_insumo(id_insumo))

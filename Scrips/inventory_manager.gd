@@ -42,7 +42,9 @@ var productos_elaborados: Dictionary ={
 	"mermelada_calabazas" = 0,
 	"mermelada_arandanos" = 0,
 	"mermelada_cerezas" = 0,
-	"mermelada_fruta_dragon" = 0
+	"mermelada_fruta_dragon" = 0,
+	"mermelada_sin_sabor" = 0,
+	"mermelada_fea" = 0
 }
 
 #------------------

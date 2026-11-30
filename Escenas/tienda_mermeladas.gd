@@ -1,4 +1,5 @@
 extends Node2D
+
 var precios_frascos: Dictionary = {
 	"mermelada_tomates": 2,
 	"conserva_tomates": 5,
@@ -15,7 +16,6 @@ var precios_frascos: Dictionary = {
 }
 
 func _ready() -> void:
-	
 	var lista_claves = precios_frascos.keys()
 	
 	# Botones del 1 al 12:
@@ -32,13 +32,14 @@ func _ready() -> void:
 
 func animar_boton(boton) -> void:
 	create_tween().tween_property(boton, "modulate", Color(1, 1, 1), 0.2).from(Color(1.5, 1.5, 1.5))
-	
-	
+
 func actualizar_pantalla() -> void:
-	# UI tockets:
-	$Sprite2D/Label.text = str(InventoryManager.tickets_decoracion)
+	# UI tickets:
+	var label_tickets: Label = get_node_or_null("Sprite2D/Label")
+	if label_tickets != null and "tickets_decoracion" in InventoryManager:
+		label_tickets.text = str(InventoryManager.tickets_decoracion)
 	
-	#cantidades de cada frasco:
+	# Cantidades de cada frasco:
 	var lista_claves = precios_frascos.keys()
 	for i in range(lista_claves.size()):
 		var boton: TextureButton = get_node_or_null("Elaborado_" + str(i + 1))
@@ -46,12 +47,12 @@ func actualizar_pantalla() -> void:
 			var id_frasco = lista_claves[i]
 			var cantidad: int = InventoryManager.obtener_cantidad_producto(id_frasco)
 			
-			boton.get_node("Label").text = str(cantidad)
+			var label_frasco: Label = boton.get_node_or_null("Label")
+			if label_frasco != null:
+				label_frasco.text = str(cantidad)
 			boton.disabled = (cantidad <= 0)
 
-
 func vender_todo_el_stock(id_frasco: String) -> void:
-	
 	var cantidad: int = InventoryManager.obtener_cantidad_producto(id_frasco)
 	var precio: int = precios_frascos.get(id_frasco, 2)
 	
@@ -61,10 +62,8 @@ func vender_todo_el_stock(id_frasco: String) -> void:
 	
 	actualizar_pantalla()
 
-
 func _on_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Escenas/mapa.tscn")
-
 
 func _on_texture_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://menu/munu.tscn")

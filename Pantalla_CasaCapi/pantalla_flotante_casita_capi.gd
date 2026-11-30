@@ -271,4 +271,4 @@ func comprar_item(boton: Button, clave_mejora: String) -> void:
 
 
 func _on_cerrar_pressed() -> void:
-	queue_free()
+	get_tree().change_scene_to_file("res://menu/munu.tscn")
