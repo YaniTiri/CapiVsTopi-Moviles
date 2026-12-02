@@ -1,5 +1,8 @@
 extends CanvasLayer
 
+@onready var escena_anuncio = preload("res://Escenas/anuncio_simulado.tscn")
+@onready var boton_anuncio: Button = find_child("BotonAnuncioTickets", true, false) as Button
+
 const TEXTURA_PRECIO = preload("res://Escenas/assets/Pantalla_Flotante/Boton_precios.png")
 
 # Tamaño de los carteles de precio
@@ -10,7 +13,7 @@ const TAMANO_BOTON_NAVIDAD = Vector2(240, 80)
 const POSICION_BOTON_NAVIDAD = Vector2(450, 480)
 
 # Ponelo en true para ver el árbol y las guirnaldas aunque no esté comprado aún
-const MOSTRAR_NAVIDAD_SIEMPRE = true
+const MOSTRAR_NAVIDAD_SIEMPRE = false
 
 # Nombres posibles de nodos de guirnaldas/luces en la escena
 const NOMBRES_GUIRNALDAS = [
@@ -33,6 +36,11 @@ const NOMBRES_GUIRNALDAS = [
 @onready var boton_navidad: Button = find_child("Boton_navidad", true, false) as Button
 
 @onready var visual_navidad: CanvasItem = find_child("Navidad", true, false) as CanvasItem
+@onready var visual_repisa: CanvasItem = find_child("Repisa", true, false) as CanvasItem
+@onready var visual_sillon: CanvasItem = find_child("Sillon", true, false) as CanvasItem
+@onready var visual_libros: CanvasItem = find_child("Libros", true, false) as CanvasItem
+@onready var visual_maceta: CanvasItem = find_child("Maceta", true, false) as CanvasItem 
+@onready var visual_chimenea: CanvasItem = find_child("AdornoChimenea", true, false) as CanvasItem 
 @onready var boton_cerrar: Button = find_child("Cerrar", true, false) as Button
 
 var _guirnaldas_nodos: Array[CanvasItem] = []
@@ -41,18 +49,12 @@ var _tween_guirnaldas: Tween
 
 
 func _obtener_monedas() -> int:
-	if "monedas" in GameManager:
-		return int(GameManager.monedas)
-	if "tickets" in GameManager:
-		return int(GameManager.tickets)
-	return 0
+	return InventoryManager.tickets_decoracion
 
 
 func _asignar_monedas(valor: int) -> void:
-	if "monedas" in GameManager:
-		GameManager.monedas = valor
-	elif "tickets" in GameManager:
-		GameManager.tickets = valor
+	InventoryManager.tickets_decoracion = valor
+	InventoryManager.tickets_actualizados.emit(valor)
 
 
 func _ready() -> void:
@@ -206,10 +208,24 @@ func actualizar_interfaz() -> void:
 	actualizar_estado_boton(boton_libros, "libros_casa", saldo)
 	actualizar_estado_boton(boton_maceta, "macetas_casa", saldo)
 	actualizar_estado_boton(boton_chimenea, "chimenea_casa", saldo)
-
-	var comprado_navidad: bool = bool(GameManager.mejoras_desbloqueadas.get("navidad_casa", false))
 	actualizar_estado_boton(boton_navidad, "navidad_casa", saldo)
+	
+	if visual_repisa:
+		visual_repisa.visible = InventoryManager.esta_decoracion_desbloqueada("repisa_casa")
+	
+	if visual_sillon:
+		visual_sillon.visible = InventoryManager.esta_decoracion_desbloqueada("sillon_casa")
+	
+	if visual_libros:
+		visual_libros.visible = InventoryManager.esta_decoracion_desbloqueada("libros_casa")
+	
+	if visual_maceta:
+		visual_maceta.visible = InventoryManager.esta_decoracion_desbloqueada("macetas_casa")
+	
+	if visual_chimenea:
+		visual_chimenea.visible = InventoryManager.esta_decoracion_desbloqueada("chimenea_casa")
 
+	var comprado_navidad: bool = InventoryManager.esta_decoracion_desbloqueada("navidad_casa")
 	var mostrar_navidad: bool = MOSTRAR_NAVIDAD_SIEMPRE or comprado_navidad
 	if visual_navidad != null:
 		visual_navidad.visible = mostrar_navidad
@@ -225,7 +241,7 @@ func actualizar_estado_boton(boton: Button, clave_mejora: String, saldo: int, bl
 	var precio_texto = boton.text.replace("$", "").replace("monedas", "").replace("moneda", "").strip_edges()
 	var precio = precio_texto.to_int()
 
-	var comprado = GameManager.mejoras_desbloqueadas.get(clave_mejora, false)
+	var comprado = InventoryManager.esta_decoracion_desbloqueada(clave_mejora)
 	var sin_monedas = saldo < precio
 
 	boton.disabled = comprado or sin_monedas or bloqueado_extra
@@ -262,13 +278,37 @@ func comprar_item(boton: Button, clave_mejora: String) -> void:
 		return
 
 	var precio = boton.text.replace("$", "").replace("monedas", "").replace("moneda", "").strip_edges().to_int()
-	var saldo := _obtener_monedas()
-
-	if saldo >= precio:
-		_asignar_monedas(saldo - precio)
-		GameManager.mejoras_desbloqueadas[clave_mejora] = true
+	if InventoryManager.usar_tickets(precio):
+		InventoryManager.desbloquear_decoracion(clave_mejora)
 		actualizar_interfaz()
 
 
 func _on_cerrar_pressed() -> void:
 	get_tree().change_scene_to_file("res://menu/munu.tscn")
+
+
+
+
+func _on_boton_anuncio_tickets_pressed() -> void:
+	if boton_anuncio != null:
+		boton_anuncio.disabled = true
+	
+	#anuncio simulado:
+	var ad = escena_anuncio.instantiate()
+	add_child(ad)
+	await ad.anuncio_completado
+	
+	# suma 100 tickets:
+	InventoryManager.agregar_tickets(100)
+	
+	# PopUp:
+	var popup = GameManager.mostrar_desbloqueo(
+		"¡RECOMPENSA OBTENIDA!", 
+		"¡Ganaste 100 tickets de decoración!"
+	)
+	await popup.cerrado
+	
+	actualizar_interfaz()
+	
+	if boton_anuncio != null:
+		boton_anuncio.disabled = false

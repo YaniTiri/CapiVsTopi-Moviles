@@ -9,8 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://cd43kbhm1dgls" path="res://Escenas/assets/Pantalla_Flotante/Libros.png" id="4_6vrwm"]
 [ext_resource type="Texture2D" uid="uid://bjy2m6adiupdi" path="res://Escenas/assets/Pantalla_Flotante/maceta.png" id="5_8rbqw"]
 [ext_resource type="Texture2D" uid="uid://hvjfkb04b28q" path="res://Escenas/assets/Pantalla_Flotante/Adorno chimenea.png" id="6_hfg0x"]
-[ext_resource type="Texture2D" uid="uid://db6ourjk8ufqs" path="res://Assets/UIoleada_topos.png" id="12_4iunj"]
+[ext_resource type="Texture2D" uid="uid://ce2i0ntbnq1dd" path="res://Assets/UI_tickets_deco.png" id="11_wx708"]
+[ext_resource type="LabelSettings" uid="uid://ycdmqo4jip2u" path="res://tipografias/ui_settings.tres" id="12_4iunj"]
 [ext_resource type="Texture2D" uid="uid://bnoy73icwcg0k" path="res://Escenas/assets/Pantalla_Flotante/arbol de navidad y luces.png" id="12_wx708"]
+[ext_resource type="Texture2D" uid="uid://cpopdvwg5jy66" path="res://botones/btn_publicidad.png" id="13_4iunj"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nlpon"]
 texture = ExtResource("3_c1d8p")
@@ -164,9 +166,34 @@ offset_bottom = 222.28
 scale = Vector2(0.3, 0.3)
 icon = ExtResource("3_hfg0x")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=810744199]
-position = Vector2(931, 135)
-scale = Vector2(1.3399987, 0.8600004)
-texture = ExtResource("12_4iunj")
+[node name="Tickets" type="Sprite2D" parent="." unique_id=1612991041]
+position = Vector2(891, 116)
+texture = ExtResource("11_wx708")
+
+[node name="Label" type="Label" parent="Tickets" unique_id=604351258]
+offset_left = -7.0
+offset_top = -25.0
+offset_right = 59.0
+offset_bottom = 11.0
+text = "000"
+label_settings = ExtResource("12_4iunj")
+
+[node name="BotonAnuncioTickets" type="TextureButton" parent="." unique_id=23698701]
+offset_left = 1267.0
+offset_top = 797.0
+offset_right = 1975.0
+offset_bottom = 1149.0
+texture_normal = ExtResource("13_4iunj")
+
+[node name="Label" type="Label" parent="BotonAnuncioTickets" unique_id=2027655628]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 161.0
+offset_right = 409.0
+offset_bottom = 197.0
+scale = Vector2(1.48, 1.48)
+text = "+100"
+label_settings = ExtResource("12_4iunj")
 
 [connection signal="pressed" from="Cerrar" to="." method="_on_cerrar_pressed"]
+[connection signal="pressed" from="BotonAnuncioTickets" to="." method="_on_boton_anuncio_tickets_pressed"]

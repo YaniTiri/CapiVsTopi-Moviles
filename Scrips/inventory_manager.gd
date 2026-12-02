@@ -151,7 +151,8 @@ var decoraciones_desbloqueadas: Dictionary = {
 	"libros_casa": false,
 	"macetas_casa": false,
 	"chimenea_casa": false,
-	"mesa_casa": false
+	"mesa_casa": false,
+	"navidad_casa": false
 }
 
 func desbloquear_decoracion(id_decoracion: String) -> void:
