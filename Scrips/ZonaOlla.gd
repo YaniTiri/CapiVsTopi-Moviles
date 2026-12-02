@@ -10,9 +10,9 @@ var recetas = {
 	"mermelada_moras": { "ingredientes": { "moras": 4, "azucar": 2, "agua": 1 }, "tiempo_coccion": 10.0 },
 	"mermelada_uvas": { "ingredientes": { "uvas": 4, "azucar": 2, "agua": 1 }, "tiempo_coccion": 10.0 },
 	"mermelada_calabazas": { "ingredientes": { "calabazas": 1, "azucar": 2, "agua": 1 }, "tiempo_coccion": 10.0 },
-	"conserva_maiz": { "ingredientes": { "maices": 5, "aceite": 3, "sal": 1 }, "tiempo_coccion": 10.0 },
+	"conserva_maiz": { "ingredientes": { "maices": 5, "aceite": 3 }, "tiempo_coccion": 10.0 },
 	"conserva_tomates": { "ingredientes": { "tomates": 8, "aceite": 1 }, "tiempo_coccion": 10.0 },
-	"conserva_berenjenas": { "ingredientes": { "berenjenas": 6, "agua": 3, "vinagre": 2 }, "tiempo_coccion": 10.0 },
+	"conserva_berenjenas": { "ingredientes": { "berenjenas": 6, "agua": 3, "aceite": 2 }, "tiempo_coccion": 10.0 },
 	"conserva_ajies": { "ingredientes": { "ajies": 5, "aceite": 3 }, "tiempo_coccion": 10.0 }
 }
 
@@ -51,6 +51,12 @@ func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
 
 func _drop_data(_at_position: Vector2, data: Variant) -> void:
 	if data["tipo"] == "ingrediente":
+		# agregado: si no queda stock no va a la olla
+		var stock := _obtener_stock_insumo(data["id"]) if data["id"] in ["agua", "azucar", "aceite"] else _obtener_stock_real(data["id"])
+		if stock <= 0:
+			print("No queda stock de: ", data["id"])
+			return
+			
 		if data.has("textura") and data["textura"] != null:
 			mostrar_ingrediente_cayendo(data["textura"])
 		agregar_ingrediente(data["id"])
@@ -209,24 +215,27 @@ func _descontar_frutos_al_cocinar() -> void:
 	var inv = get_node_or_null("/root/InventoryManager")
 	if inv == null:
 		inv = get_node_or_null("/root/inventory_manager")
-	var gm = get_node_or_null("/root/GameManager")
-	if gm == null:
-		gm = get_node_or_null("/root/game_manager")
+	if inv == null:
+		return
 
 	for id_ing in contenido_olla:
 		var cant: int = contenido_olla[id_ing]
 		if cant <= 0:
 			continue
 
-		if inv != null and "frutos_cosechados" in inv and id_ing in inv.frutos_cosechados:
-			var actual: int = inv.frutos_cosechados[id_ing]
-			var restado: int = min(actual, cant)
-			inv.frutos_cosechados[id_ing] = actual - restado
-			var sobrante: int = cant - restado
-			if sobrante > 0 and id_ing == "tomates" and gm != null and "tomates_cosechados" in gm:
-				gm.tomates_cosechados = max(0, gm.tomates_cosechados - sobrante)
-		elif id_ing == "tomates" and gm != null and "tomates_cosechados" in gm:
-			gm.tomates_cosechados = max(0, gm.tomates_cosechados - cant)
+		# Si es un fruto de la huerta (tomates, frutillas, etc.):
+		if "frutos_cosechados" in inv and id_ing in inv.frutos_cosechados:
+			if inv.has_method("cocinar_fruto"):
+				inv.cocinar_fruto(id_ing, cant)
+			else:
+				inv.frutos_cosechados[id_ing] = max(0, inv.frutos_cosechados[id_ing] - cant)
+
+		# Si es un insumo de la tienda (agua, azucar, aceite):
+		elif "ingredientes_cocina" in inv and id_ing in inv.ingredientes_cocina:
+			if inv.has_method("consumir_ingrediente"):
+				inv.consumir_ingrediente(id_ing, cant)
+			else:
+				inv.ingredientes_cocina[id_ing] = max(0, inv.ingredientes_cocina[id_ing] - cant)
 
 func _registrar_producto_elaborado(nombre_prod: String) -> void:
 	if nombre_prod.is_empty():
