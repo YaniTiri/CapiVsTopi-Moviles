@@ -1,5 +1,7 @@
 extends Node2D
 
+@onready var escena_anuncio = preload("res://Escenas/anuncio_simulado.tscn")
+
 @onready var boton_canion: TextureButton = $BotonCanion
 @onready var boton_super_semillas: TextureButton = $BotonSuperSemillas
 @onready var boton_escudo: TextureButton = $BotonValla
@@ -11,6 +13,7 @@ extends Node2D
 @onready var boton_azucar: TextureButton = $BotonAzucar
 @onready var boton_aceite: TextureButton = $BotonAceite
 @onready var boton_siguiente_nivel: TextureButton = $siguiente_nivel
+@onready var boton_anuncio: Button = find_child("BotonAnuncio", true, false) as Button
 
 # ==========================================
 # CANTIDADES DE CONSUMIBLES POR COMPRA
@@ -267,3 +270,28 @@ func _on_siguiente_nivel_pressed() -> void:
 
 func _on_texture_button_pressed() -> void:
 	get_tree().call_deferred("change_scene_to_file", "res://menu/munu.tscn")
+
+
+func _on_boton_anuncio_pressed() -> void:
+	if boton_anuncio != null:
+		boton_anuncio.disabled = true
+	
+	#anuncio simulado:
+	var ad = escena_anuncio.instantiate()
+	add_child(ad)
+	await ad.anuncio_completado
+	
+	# suma 100 monedas:
+	GameManager.sumar_monedas_huerta(100)
+	GameManager.actualizar_monedas.emit(GameManager.monedas)
+	
+	# PopUp:
+	var popup = GameManager.mostrar_desbloqueo(
+		"¡RECOMPENSA OBTENIDA!", 
+		"¡Ganaste 100 monedas!"
+	)
+	await popup.cerrado
+	
+	
+	if boton_anuncio != null:
+		boton_anuncio.disabled = false

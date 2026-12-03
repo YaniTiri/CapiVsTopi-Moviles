@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://ch32gvgscb5dr" path="res://Assets/boton_azucar.png" id="15_wyyaq"]
 [ext_resource type="AudioStream" uid="uid://bia3qkjnjq7nu" path="res://musica_sfx/musica_para_la tienda.mp3" id="18_rdg4m"]
 [ext_resource type="Texture2D" uid="uid://blxvauircd4hg" path="res://botones/back.png" id="19_kunri"]
+[ext_resource type="Texture2D" uid="uid://cpopdvwg5jy66" path="res://botones/btn_publicidad.png" id="21_en37h"]
 
 [node name="Tienda" type="Node2D" unique_id=727019992]
 script = ExtResource("1_a2w3w")
@@ -292,6 +293,23 @@ offset_right = 256.0
 offset_bottom = 1079.0
 texture_normal = ExtResource("19_kunri")
 
+[node name="BotonAnuncio" type="TextureButton" parent="." unique_id=1782805215]
+offset_left = -64.0
+offset_top = -80.0
+offset_right = 644.0
+offset_bottom = 272.0
+texture_normal = ExtResource("21_en37h")
+
+[node name="Label" type="Label" parent="BotonAnuncio" unique_id=1141806262]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 161.0
+offset_right = 409.0
+offset_bottom = 197.0
+scale = Vector2(1.48, 1.48)
+text = "+100"
+label_settings = ExtResource("4_lpnfq")
+
 [connection signal="pressed" from="BotonCanion" to="." method="_on_boton_canion_pressed"]
 [connection signal="pressed" from="BotonSuperSemillas" to="." method="_on_boton_super_semillas_pressed"]
 [connection signal="pressed" from="BotonValla" to="." method="_on_boton_valla_pressed"]
@@ -304,3 +322,4 @@ texture_normal = ExtResource("19_kunri")
 [connection signal="pressed" from="BotonAzucar" to="." method="_on_boton_azucar_pressed"]
 [connection signal="pressed" from="siguiente_nivel" to="." method="_on_siguiente_nivel_pressed"]
 [connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
+[connection signal="pressed" from="BotonAnuncio" to="." method="_on_boton_anuncio_pressed"]
