@@ -83,7 +83,7 @@ func actualizar_estado_boton(boton: TextureButton, item_id: String) -> void:
 		
 	# Verificación de nivel según el diccionario:
 	var nivel_minimo: int = nivel_requerido.get(item_id, 1)
-	var bloqueado_por_nivel: bool = GameManager.nivel_actual < nivel_minimo
+	var bloqueado_por_nivel: bool = GameManager.nivel_maximo_desbloqueado < nivel_minimo
 
 	var label: Label = boton.get_node_or_null("Label")
 	var candado: CanvasItem = boton.get_node_or_null("candado") as CanvasItem
