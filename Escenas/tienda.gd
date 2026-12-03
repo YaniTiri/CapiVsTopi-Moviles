@@ -253,10 +253,10 @@ func _on_boton_aceite_pressed() -> void:
 
 func _on_siguiente_nivel_pressed() -> void:
 	if GameManager.ruta_siguiente_nivel != "" and ResourceLoader.exists(GameManager.ruta_siguiente_nivel):
-		get_tree().change_scene_to_file(GameManager.ruta_siguiente_nivel)
+		get_tree().call_deferred("change_scene_to_file", GameManager.ruta_siguiente_nivel)
 	else:
-		get_tree().change_scene_to_file("res://menu/munu.tscn")
+		get_tree().call_deferred("change_scene_to_file", "res://menu/munu.tscn")
 
 
 func _on_texture_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://menu/munu.tscn")
+	get_tree().call_deferred("change_scene_to_file", "res://menu/munu.tscn")

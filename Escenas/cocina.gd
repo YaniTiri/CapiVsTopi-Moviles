@@ -15,7 +15,7 @@ func _ready() -> void:
 			btn_cerrar.pressed.connect(_on_cerrar_recetas_pressed)
 
 func _on_texture_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://menu/munu.tscn")
+	get_tree().call_deferred("change_scene_to_file", "res://menu/munu.tscn")
 
 func _on_libro_pressed() -> void:
 	if panel_recetas:

@@ -63,7 +63,7 @@ func vender_todo_el_stock(id_frasco: String) -> void:
 	actualizar_pantalla()
 
 func _on_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://Escenas/mapa.tscn")
+	get_tree().call_deferred("change_scene_to_file", "res://menu/munu.tscn")
 
 func _on_texture_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://menu/munu.tscn")
+	get_tree().call_deferred("change_scene_to_file", "res://menu/munu.tscn")

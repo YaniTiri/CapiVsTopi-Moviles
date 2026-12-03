@@ -39,12 +39,12 @@ func _on_nivel_pressed(numero_nivel: int) -> void:
 	if numero_nivel <= GameManager.nivel_maximo_desbloqueado:
 		GameManager.resetear_para_nuevo_nivel()
 		GameManager.nivel_actual = numero_nivel
-		get_tree().change_scene_to_file("res://Escenas/nivel_" + str(numero_nivel) + ".tscn")
+		get_tree().call_deferred("change_scene_to_file", "res://Escenas/nivel_" + str(numero_nivel) + ".tscn")
 
 
 func _on_back_pressed() -> void:
-	get_tree().change_scene_to_file("res://menu/munu.tscn")
+	get_tree().call_deferred("change_scene_to_file", "res://menu/munu.tscn")
 
 
 func _on_boton_granero_pressed() -> void:
-	get_tree().change_scene_to_file("res://Escenas/PantallaGranero.tscn")
+	get_tree().call_deferred("change_scene_to_file", "res://Escenas/PantallaGranero.tscn")

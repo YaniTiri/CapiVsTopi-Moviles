@@ -284,7 +284,7 @@ func comprar_item(boton: Button, clave_mejora: String) -> void:
 
 
 func _on_cerrar_pressed() -> void:
-	get_tree().change_scene_to_file("res://menu/munu.tscn")
+	get_tree().call_deferred("change_scene_to_file", "res://menu/munu.tscn")
 
 
 
