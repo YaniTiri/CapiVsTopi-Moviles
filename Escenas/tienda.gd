@@ -1,5 +1,7 @@
 extends Node2D
 
+@onready var escena_anuncio = preload("res://Escenas/anuncio_simulado.tscn")
+
 @onready var boton_canion: TextureButton = $BotonCanion
 @onready var boton_super_semillas: TextureButton = $BotonSuperSemillas
 @onready var boton_escudo: TextureButton = $BotonValla
@@ -11,6 +13,7 @@ extends Node2D
 @onready var boton_azucar: TextureButton = $BotonAzucar
 @onready var boton_aceite: TextureButton = $BotonAceite
 @onready var boton_siguiente_nivel: TextureButton = $siguiente_nivel
+@onready var boton_anuncio: Button = find_child("BotonAnuncio", true, false) as Button
 
 # ==========================================
 # CANTIDADES DE CONSUMIBLES POR COMPRA
@@ -80,7 +83,7 @@ func actualizar_estado_boton(boton: TextureButton, item_id: String) -> void:
 		
 	# Verificación de nivel según el diccionario:
 	var nivel_minimo: int = nivel_requerido.get(item_id, 1)
-	var bloqueado_por_nivel: bool = GameManager.nivel_actual < nivel_minimo
+	var bloqueado_por_nivel: bool = GameManager.nivel_maximo_desbloqueado < nivel_minimo
 
 	var label: Label = boton.get_node_or_null("Label")
 	var candado: CanvasItem = boton.get_node_or_null("candado") as CanvasItem
@@ -108,12 +111,12 @@ func actualizar_estado_boton(boton: TextureButton, item_id: String) -> void:
 		#if label != null:
 		#	label.text = "Req. Cañón"
 	else:
-		if candado != null:
-			candado.visible = false 
 		# Los consumibles y mejoras pendientes muestran su precio:
 		var alcanza_dinero: bool = GameManager.monedas >= precio
 		boton.disabled = not alcanza_dinero
 		boton.modulate = Color(1, 1, 1) if alcanza_dinero else Color(0.5, 0.5, 0.5)
+		if candado != null:
+			candado.visible = not alcanza_dinero
 		if label != null:
 			if es_consumible:
 				var cantidad_tenemos = obtener_stock_actual(item_id)
@@ -131,7 +134,14 @@ func actualizar_estado_ingrediente(boton: TextureButton, item_id: String) -> voi
 	var alcanza_dinero: bool = GameManager.monedas >= precio
 	boton.disabled = not alcanza_dinero
 	boton.modulate = Color(1, 1, 1) if alcanza_dinero else Color(0.5, 0.5, 0.5)
-
+	
+	# CANDADO:
+	var candado: CanvasItem = boton.get_node_or_null("candado") as CanvasItem
+	if candado == null:
+		candado = boton.get_node_or_null("Candado") as CanvasItem
+	if candado != null:
+		candado.visible = boton.disabled
+	
 	var label: Label = boton.get_node_or_null("Label")
 	if label != null:
 		# cantidad actual en el inventario:
@@ -253,10 +263,36 @@ func _on_boton_aceite_pressed() -> void:
 
 func _on_siguiente_nivel_pressed() -> void:
 	if GameManager.ruta_siguiente_nivel != "" and ResourceLoader.exists(GameManager.ruta_siguiente_nivel):
-		get_tree().change_scene_to_file(GameManager.ruta_siguiente_nivel)
+		get_tree().call_deferred("change_scene_to_file", GameManager.ruta_siguiente_nivel)
 	else:
-		get_tree().change_scene_to_file("res://menu/munu.tscn")
+		get_tree().call_deferred("change_scene_to_file", "res://menu/munu.tscn")
 
 
 func _on_texture_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://menu/munu.tscn")
+	get_tree().call_deferred("change_scene_to_file", "res://menu/munu.tscn")
+
+
+func _on_boton_anuncio_pressed() -> void:
+	if boton_anuncio != null:
+		boton_anuncio.disabled = true
+	
+	#anuncio simulado:
+	var ad = escena_anuncio.instantiate()
+	add_child(ad)
+	await ad.anuncio_completado
+	
+	# suma 100 monedas:
+	GameManager.sumar_monedas_huerta(100)
+	GameManager.actualizar_monedas.emit(GameManager.monedas)
+	
+	# PopUp:
+	var popup = GameManager.mostrar_desbloqueo(
+		"¡RECOMPENSA OBTENIDA!", 
+		"¡Ganaste 100 monedas!"
+	)
+	await popup.cerrado
+	actualizar_botones()
+	
+	
+	if boton_anuncio != null:
+		boton_anuncio.disabled = false

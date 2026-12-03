@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bqcw4f2i8nust"]
 
 [ext_resource type="Script" uid="uid://vddnyrf4wr5g" path="res://menu/menu_setting.gd" id="1_150ja"]
-[ext_resource type="Texture2D" uid="uid://dt8fu1qgg87rn" path="res://botones/fondo_setting.png" id="2_mubxc"]
+[ext_resource type="Texture2D" uid="uid://cb684qr7iaf2o" path="res://botones/fondo_setting.png" id="2_mubxc"]
 [ext_resource type="Texture2D" uid="uid://bmcgtwgfl5ehd" path="res://botones/ig.png" id="4_o4djb"]
 [ext_resource type="Texture2D" uid="uid://c6spp53yyduss" path="res://botones/exit.png" id="7_5e6l0"]
 [ext_resource type="Texture2D" uid="uid://br6i60rhas048" path="res://botones/boton_salir_x.png" id="7_8nokc"]

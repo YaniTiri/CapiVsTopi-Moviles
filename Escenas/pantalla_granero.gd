@@ -35,4 +35,4 @@ func actualizar_cantidades() -> void:
 
 
 func cerrar_granero() -> void:
-	get_tree().change_scene_to_file("res://Escenas/mapa.tscn")
+	get_tree().call_deferred("change_scene_to_file", "res://Escenas/mapa.tscn")

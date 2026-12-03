@@ -8,7 +8,7 @@ func _on_exit_pressed() -> void:
 	get_tree().quit()
 
 func _on_command_pressed() -> void:
-	get_tree().change_scene_to_file("res://Escenas/comando.tscn")
+	get_tree().call_deferred("change_scene_to_file", "res://Escenas/comando.tscn")
 
 func _on_ig_link_pressed() -> void:
 	OS.shell_open("https://www.instagram.com/zero_logic_studio?obrf=MW5jdWJ2MjRraGd5YQ==")

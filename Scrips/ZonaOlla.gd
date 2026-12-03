@@ -74,9 +74,9 @@ func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if estado == "VACIA" and not contenido_olla.is_empty():
 			cocinar_mezcla_actual()
-		elif estado == "COCINANDO" or estado == "LISTO":
-			print("Olla limpiada.")
-			reiniciar_olla()
+		#elif estado == "COCINANDO" or estado == "LISTO":
+		#	print("Olla limpiada.")
+		#	reiniciar_olla()
 
 func agregar_ingrediente(id: String) -> void:
 	contenido_olla[id] = contenido_olla.get(id, 0) + 1
