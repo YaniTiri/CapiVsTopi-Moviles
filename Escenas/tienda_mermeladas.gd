@@ -1,18 +1,18 @@
 extends Node2D
 
 var precios_frascos: Dictionary = {
-	"mermelada_tomates": 2,
-	"conserva_tomates": 5,
-	"conserva_berenjenas": 10,
-	"conserva_ajies": 15,
-	"mermelada_uvas": 20,
-	"conserva_maiz": 30,
-	"mermelada_frutillas": 40,
-	"mermelada_moras": 50,
-	"mermelada_calabazas": 60,
-	"mermelada_arandanos": 70,
-	"mermelada_cerezas": 80,
-	"mermelada_fruta_dragon": 100
+	"mermelada_tomates": 20,
+	"conserva_tomates": 50,
+	"conserva_berenjenas": 100,
+	"conserva_ajies": 150,
+	"mermelada_uvas": 200,
+	"conserva_maiz": 300,
+	"mermelada_frutillas": 400,
+	"mermelada_moras": 500,
+	"mermelada_calabazas": 600,
+	"mermelada_arandanos": 700,
+	"mermelada_cerezas": 800,
+	"mermelada_fruta_dragon": 1000
 }
 
 func _ready() -> void:

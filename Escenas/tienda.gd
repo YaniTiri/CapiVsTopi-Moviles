@@ -291,6 +291,7 @@ func _on_boton_anuncio_pressed() -> void:
 		"¡Ganaste 100 monedas!"
 	)
 	await popup.cerrado
+	actualizar_botones()
 	
 	
 	if boton_anuncio != null:

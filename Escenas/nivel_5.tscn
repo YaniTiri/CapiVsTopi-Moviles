@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bk5btbnhferk3"]
 
 [ext_resource type="Script" uid="uid://dkoh31j10h606" path="res://Escenas/nivel_1.gd" id="1_2hg6n"]
-[ext_resource type="PackedScene" uid="uid://1dcjt0rdf4ou" path="res://Escenas/planta_uvas.tscn" id="2_tglmy"]
+[ext_resource type="PackedScene" uid="uid://bfr8iefwuby4m" path="res://Escenas/planta_maiz.tscn" id="2_2hg6n"]
 [ext_resource type="Texture2D" uid="uid://caiw011b4d8fu" path="res://Assets/BG_4.jpg" id="3_2hg6n"]
 [ext_resource type="PackedScene" uid="uid://cxw065dy06eeb" path="res://Escenas/capi.tscn" id="4_06bc6"]
 [ext_resource type="Script" uid="uid://b0tel4kbcad6i" path="res://Escenas/spawner_topos.gd" id="5_hajek"]
@@ -22,7 +22,7 @@ numero_de_nivel = 5
 topos_a_derrotar = 25
 tiempo_huerta = 20.0
 siguiente_escena = "uid://dnon3b3ck8muw"
-planta_nivel = ExtResource("2_tglmy")
+planta_nivel = ExtResource("2_2hg6n")
 
 [node name="Fondo" type="Sprite2D" parent="." unique_id=1144822905]
 position = Vector2(1763, 540)

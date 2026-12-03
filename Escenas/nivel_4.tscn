@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://0pbis823vcnq"]
 
 [ext_resource type="Script" uid="uid://dkoh31j10h606" path="res://Escenas/nivel_1.gd" id="1_km1yh"]
-[ext_resource type="PackedScene" uid="uid://bfr8iefwuby4m" path="res://Escenas/planta_maiz.tscn" id="2_km1yh"]
+[ext_resource type="PackedScene" uid="uid://1dcjt0rdf4ou" path="res://Escenas/planta_uvas.tscn" id="2_km1yh"]
 [ext_resource type="Texture2D" uid="uid://cqxn7sifouhsw" path="res://Assets/BG_2.jpg" id="3_km1yh"]
 [ext_resource type="PackedScene" uid="uid://cxw065dy06eeb" path="res://Escenas/capi.tscn" id="4_x8d27"]
 [ext_resource type="Script" uid="uid://b0tel4kbcad6i" path="res://Escenas/spawner_topos.gd" id="5_h6bvy"]
