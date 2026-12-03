@@ -108,12 +108,12 @@ func actualizar_estado_boton(boton: TextureButton, item_id: String) -> void:
 		#if label != null:
 		#	label.text = "Req. Cañón"
 	else:
-		if candado != null:
-			candado.visible = false 
 		# Los consumibles y mejoras pendientes muestran su precio:
 		var alcanza_dinero: bool = GameManager.monedas >= precio
 		boton.disabled = not alcanza_dinero
 		boton.modulate = Color(1, 1, 1) if alcanza_dinero else Color(0.5, 0.5, 0.5)
+		if candado != null:
+			candado.visible = not alcanza_dinero
 		if label != null:
 			if es_consumible:
 				var cantidad_tenemos = obtener_stock_actual(item_id)
@@ -131,7 +131,14 @@ func actualizar_estado_ingrediente(boton: TextureButton, item_id: String) -> voi
 	var alcanza_dinero: bool = GameManager.monedas >= precio
 	boton.disabled = not alcanza_dinero
 	boton.modulate = Color(1, 1, 1) if alcanza_dinero else Color(0.5, 0.5, 0.5)
-
+	
+	# CANDADO:
+	var candado: CanvasItem = boton.get_node_or_null("candado") as CanvasItem
+	if candado == null:
+		candado = boton.get_node_or_null("Candado") as CanvasItem
+	if candado != null:
+		candado.visible = boton.disabled
+	
 	var label: Label = boton.get_node_or_null("Label")
 	if label != null:
 		# cantidad actual en el inventario:

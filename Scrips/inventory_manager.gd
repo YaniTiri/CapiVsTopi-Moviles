@@ -113,7 +113,7 @@ func obtener_cantidad_producto(id_producto: String) -> int:
 	return productos_elaborados.get(id_producto, 0)
 
 
-func vender_producto(id_producto: String, precio_en_tickets: int = 2) -> bool:
+func vender_producto(id_producto: String, precio_en_tickets: int = 20) -> bool:
 	var actual: int = obtener_cantidad_producto(id_producto)
 	if actual > 0:
 		productos_elaborados[id_producto] -= 1

@@ -54,7 +54,7 @@ func actualizar_pantalla() -> void:
 
 func vender_todo_el_stock(id_frasco: String) -> void:
 	var cantidad: int = InventoryManager.obtener_cantidad_producto(id_frasco)
-	var precio: int = precios_frascos.get(id_frasco, 2)
+	var precio: int = precios_frascos.get(id_frasco, 20)
 	
 	# Vendemos todo el stock y recibimos los tickets:
 	for i in range(cantidad):
