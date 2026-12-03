@@ -10,6 +10,7 @@ extends Node2D
 @onready var boton_agua: TextureButton = $BotonAgua
 @onready var boton_azucar: TextureButton = $BotonAzucar
 @onready var boton_aceite: TextureButton = $BotonAceite
+@onready var boton_siguiente_nivel: TextureButton = $siguiente_nivel
 
 # ==========================================
 # CANTIDADES DE CONSUMIBLES POR COMPRA
@@ -37,6 +38,13 @@ func _ready() -> void:
 	#PARA TESTEAR TIENDA:
 	#GameManager.monedas=3000
 	#GameManager.actualizar_monedas.emit(GameManager.monedas)
+	
+	if boton_siguiente_nivel != null:
+		# Solo se muestra si venimos de terminar una partida ganada:
+		if GameManager.origen_tienda == "victoria" and GameManager.ruta_siguiente_nivel != "":
+			boton_siguiente_nivel.show()
+		else:
+			boton_siguiente_nivel.hide()
 	
 	actualizar_botones()
 
@@ -75,24 +83,33 @@ func actualizar_estado_boton(boton: TextureButton, item_id: String) -> void:
 	var bloqueado_por_nivel: bool = GameManager.nivel_actual < nivel_minimo
 
 	var label: Label = boton.get_node_or_null("Label")
+	var candado: CanvasItem = boton.get_node_or_null("candado") as CanvasItem
 
 	if bloqueado_por_nivel:
 		boton.disabled = true
 		boton.modulate = Color(0.3, 0.3, 0.3)
+		if candado != null:
+			candado.visible = true
 		if label != null:
 			label.text = "Nivel " + str(nivel_minimo)
 	elif not es_consumible and ya_comprado:
 		# Las mejoras permanentes:
 		boton.disabled = true
 		boton.modulate = Color(0.5, 0.5, 0.5)
+		if candado != null:
+			candado.visible = false
 		if label != null:
 			label.text = "Comprado"
 	elif item_id == "ametralladora_canion" and not GameManager.mejoras_desbloqueadas.get("canion_techo", false):
 		boton.disabled = true
 		boton.modulate = Color(0.4, 0.4, 0.4)
+		if candado != null:
+			candado.visible = true 
 		#if label != null:
 		#	label.text = "Req. Cañón"
 	else:
+		if candado != null:
+			candado.visible = false 
 		# Los consumibles y mejoras pendientes muestran su precio:
 		var alcanza_dinero: bool = GameManager.monedas >= precio
 		boton.disabled = not alcanza_dinero
@@ -235,8 +252,10 @@ func _on_boton_aceite_pressed() -> void:
 
 
 func _on_siguiente_nivel_pressed() -> void:
-	#Pasa al nivel que guardamos en el Game Manager al momento de la victoria anterior
-	get_tree().change_scene_to_file(GameManager.ruta_siguiente_nivel)
+	if GameManager.ruta_siguiente_nivel != "" and ResourceLoader.exists(GameManager.ruta_siguiente_nivel):
+		get_tree().change_scene_to_file(GameManager.ruta_siguiente_nivel)
+	else:
+		get_tree().change_scene_to_file("res://menu/munu.tscn")
 
 
 func _on_texture_button_pressed() -> void:

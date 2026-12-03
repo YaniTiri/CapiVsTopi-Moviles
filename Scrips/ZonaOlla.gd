@@ -1,19 +1,23 @@
 extends Control
 
+@onready var boton_acelerar: TextureButton = $"../BotonPublicidad"
+@onready var escena_anuncio = preload("res://Escenas/anuncio_simulado.tscn")
+@onready var label_contenido_olla: Label = get_node_or_null("LabelContenidoOlla")
+
 # Recetas perfectas alineadas con productos_elaborados del inventario
 var recetas = {
-	"mermelada_tomates": { "ingredientes": { "tomates": 10, "azucar": 5, "agua": 2 }, "tiempo_coccion": 10.0 },
-	"mermelada_frutillas": { "ingredientes": { "frutillas": 10, "azucar": 5, "agua": 2 }, "tiempo_coccion": 10.0 },
-	"mermelada_arandanos": { "ingredientes": { "arandanos": 15, "azucar": 5, "agua": 2 }, "tiempo_coccion": 10.0 },
-	"mermelada_cerezas": { "ingredientes": { "cerezas": 15, "azucar": 6, "agua": 2 }, "tiempo_coccion": 10.0 },
-	"mermelada_fruta_dragon": { "ingredientes": { "fruta_dragon": 5, "azucar": 2, "agua": 1 }, "tiempo_coccion": 10.0 },
-	"mermelada_moras": { "ingredientes": { "moras": 4, "azucar": 2, "agua": 1 }, "tiempo_coccion": 10.0 },
-	"mermelada_uvas": { "ingredientes": { "uvas": 4, "azucar": 2, "agua": 1 }, "tiempo_coccion": 10.0 },
-	"mermelada_calabazas": { "ingredientes": { "calabazas": 1, "azucar": 2, "agua": 1 }, "tiempo_coccion": 10.0 },
-	"conserva_maiz": { "ingredientes": { "maices": 5, "aceite": 3 }, "tiempo_coccion": 10.0 },
-	"conserva_tomates": { "ingredientes": { "tomates": 8, "aceite": 1 }, "tiempo_coccion": 10.0 },
-	"conserva_berenjenas": { "ingredientes": { "berenjenas": 6, "agua": 3, "aceite": 2 }, "tiempo_coccion": 10.0 },
-	"conserva_ajies": { "ingredientes": { "ajies": 5, "aceite": 3 }, "tiempo_coccion": 10.0 }
+	"mermelada_tomates": { "ingredientes": { "tomates": 10, "azucar": 5, "agua": 2 }, "tiempo_coccion": 180.0 },
+	"mermelada_frutillas": { "ingredientes": { "frutillas": 10, "azucar": 5, "agua": 2 }, "tiempo_coccion": 180.0 },
+	"mermelada_arandanos": { "ingredientes": { "arandanos": 15, "azucar": 5, "agua": 2 }, "tiempo_coccion": 180.0 },
+	"mermelada_cerezas": { "ingredientes": { "cerezas": 15, "azucar": 6, "agua": 2 }, "tiempo_coccion": 180.0 },
+	"mermelada_fruta_dragon": { "ingredientes": { "fruta_dragon": 5, "azucar": 2, "agua": 1 }, "tiempo_coccion": 180.0 },
+	"mermelada_moras": { "ingredientes": { "moras": 4, "azucar": 2, "agua": 1 }, "tiempo_coccion": 180.0 },
+	"mermelada_uvas": { "ingredientes": { "uvas": 4, "azucar": 2, "agua": 1 }, "tiempo_coccion": 180.0 },
+	"mermelada_calabazas": { "ingredientes": { "calabazas": 1, "azucar": 2, "agua": 1 }, "tiempo_coccion": 180.0 },
+	"conserva_maiz": { "ingredientes": { "maices": 5, "aceite": 3 }, "tiempo_coccion": 180.0 },
+	"conserva_tomates": { "ingredientes": { "tomates": 8, "aceite": 1 }, "tiempo_coccion": 180.0 },
+	"conserva_berenjenas": { "ingredientes": { "berenjenas": 6, "agua": 3, "aceite": 2 }, "tiempo_coccion": 180.0 },
+	"conserva_ajies": { "ingredientes": { "ajies": 5, "aceite": 3 }, "tiempo_coccion": 180.0 }
 }
 
 var contenido_olla: Dictionary = {}
@@ -37,8 +41,10 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if estado == "COCINANDO" and texto_timer:
-		var tiempo_restante = ceil(timer_coccion.time_left)
-		texto_timer.text = "Cocinando: " + str(tiempo_restante) + "s"
+		var tiempo_segundos: int = int(ceil(timer_coccion.time_left))
+		var minutos: int = tiempo_segundos / 60
+		var segundos: int = tiempo_segundos % 60
+		texto_timer.text = "Cocinando: %02d:%02d" % [minutos, segundos]
 
 func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
 	if typeof(data) != TYPE_DICTIONARY or not data.has("tipo"):
@@ -76,6 +82,28 @@ func agregar_ingrediente(id: String) -> void:
 	contenido_olla[id] = contenido_olla.get(id, 0) + 1
 	print("En la olla hay: ", contenido_olla)
 	_refrescar_contadores()
+	
+	# NUEVO: Mensaje claro para el jugador
+	# listado de lo que hay en la olla:
+	if label_contenido_olla:
+		label_contenido_olla.text = _obtener_texto_contenido_olla()
+		label_contenido_olla.visible = true
+
+	# Verificamos si coincide con alguna receta:
+	var receta_lista := false
+	for nombre_receta in recetas:
+		if contenido_olla == recetas[nombre_receta]["ingredientes"]:
+			receta_lista = true
+			break
+	
+	# si la receta está completa muestra un aviso:
+	if texto_timer:
+		if receta_lista:
+			texto_timer.text = "¡Tocá la olla para cocinar!"
+			texto_timer.modulate = Color(0.4, 1.0, 0.4, 1) # Verde llamativo
+			texto_timer.visible = true
+		else:
+			texto_timer.visible = false
 
 # Evalúa si la receta es perfecta, incompleta (sin sabor) o excedida (fea)
 func cocinar_mezcla_actual() -> void:
@@ -116,6 +144,9 @@ func cocinar_mezcla_actual() -> void:
 		iniciar_coccion("mermelada_fea")
 
 func iniciar_coccion(nombre_receta: String) -> void:
+	if label_contenido_olla:
+		label_contenido_olla.visible = false
+		
 	_descontar_frutos_al_cocinar()
 	estado = "COCINANDO"
 	receta_actual = nombre_receta
@@ -129,6 +160,10 @@ func iniciar_coccion(nombre_receta: String) -> void:
 		texto_timer.visible = true
 		texto_timer.modulate = Color(1, 1, 1, 1)
 	_refrescar_contadores()
+	
+	#AGREGADO BOTON PUBLI:
+	if boton_acelerar:
+		boton_acelerar.visible = true 
 
 func _on_coccion_terminada() -> void:
 	estado = "LISTO"
@@ -146,16 +181,26 @@ func _on_coccion_terminada() -> void:
 			texto_aviso = "¡SIN SABOR!"
 			color_aviso = Color(0.8, 0.8, 0.8, 1) # Gris apagado
 		else:
-			texto_aviso = "¡" + receta_actual.to_upper() + " LISTO!"
+			texto_aviso = "¡" + receta_actual.replace("_", " ").to_upper() + " LISTO!\n ENVASALO!"
 			color_aviso = Color(0.4, 1, 0.4, 1) # Verde éxito
 			
 		indicador_listo.text = texto_aviso
 		indicador_listo.visible = true
 		indicador_listo.modulate = color_aviso
+		
+	#BOTON PUBLI SE OCULTA:
+	if boton_acelerar:
+		boton_acelerar.visible = false 
 
 func envasar_dulce() -> void:
+	var nombre_mostrar = receta_actual.replace("_", " ").to_upper()
 	_registrar_producto_elaborado(receta_actual)
 	print("¡Envasaste 1 frasco de ", receta_actual, "!")
+	if indicador_listo:
+		indicador_listo.text = "¡ENVASASTE 1 FRASCO DE \n" + nombre_mostrar + "!"
+		indicador_listo.modulate = Color(0.3, 1.0, 0.4, 1.0) # Verde
+		indicador_listo.visible = true
+	await get_tree().create_timer(3.0).timeout
 	reiniciar_olla()
 
 func reiniciar_olla() -> void:
@@ -165,6 +210,14 @@ func reiniciar_olla() -> void:
 	if indicador_listo: indicador_listo.visible = false
 	if texto_timer: texto_timer.visible = false
 	_refrescar_contadores()
+	
+	#BOTON PUBLI SE OCULTA:
+	if boton_acelerar:
+		boton_acelerar.visible = false 
+	#TEXTO OLLA SE BORRA Y SE OCULTA:	
+	if label_contenido_olla:
+		label_contenido_olla.text = ""
+		label_contenido_olla.visible = false
 
 func mostrar_ingrediente_cayendo(textura: Texture2D) -> void:
 	var sprite = TextureRect.new()
@@ -263,9 +316,11 @@ func actualizar_panel_cosecha() -> void:
 func _refrescar_contadores() -> void:
 	actualizar_panel_cosecha()
 	actualizar_contadores_insumos()
-	var carrusel = get_tree().current_scene.find_child("CarruselFrutas", true, false)
-	if carrusel and carrusel.has_method("actualizar_contador_actual"):
-		carrusel.actualizar_contador_actual()
+	var escena_actual = owner if owner != null else get_tree().current_scene
+	if escena_actual != null:
+		var carrusel = escena_actual.find_child("CarruselFrutas", true, false)
+		if carrusel and carrusel.has_method("actualizar_contador_actual"):
+			carrusel.actualizar_contador_actual()
 		
 func _obtener_stock_insumo(id_insumo: String) -> int:
 	var total := 0
@@ -286,7 +341,9 @@ func _obtener_stock_insumo(id_insumo: String) -> int:
 	return total
 
 func actualizar_contadores_insumos() -> void:
-	var escena = get_tree().current_scene
+	var escena = owner if owner != null else get_tree().current_scene
+	if escena == null:
+		escena = get_tree().root
 	if escena == null:
 		return
 
@@ -300,3 +357,37 @@ func actualizar_contadores_insumos() -> void:
 		var lbl: Label = escena.find_child(mapa[id_insumo], true, false)
 		if lbl != null:
 			lbl.text = str(_obtener_stock_insumo(id_insumo))
+
+func _obtener_texto_contenido_olla() -> String:
+	if contenido_olla.is_empty():
+		return ""
+	
+	var partes: Array[String] = []
+	for id_ing in contenido_olla:
+		var cant: int = contenido_olla[id_ing]
+		if cant > 0:
+			partes.append(id_ing.capitalize() + " x" + str(cant))
+	
+	return "En la olla:\n" + "\n".join(partes)
+
+
+func _on_boton_publicidad_pressed() -> void:
+	if estado != "COCINANDO":
+		return
+		
+	if boton_acelerar:
+		boton_acelerar.disabled = true
+		
+	# MUESTRA PUBLICIDAD:
+	var ad = escena_anuncio.instantiate()
+	add_child(ad)
+	await ad.anuncio_completado
+	
+	# FRENA EL TIMER DE COCCION:
+	if estado == "COCINANDO":
+		timer_coccion.stop()
+		_on_coccion_terminada()
+		
+	if boton_acelerar:
+		boton_acelerar.disabled = false
+		boton_acelerar.visible = false

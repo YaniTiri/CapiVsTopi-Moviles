@@ -8,6 +8,7 @@
 [ext_resource type="LabelSettings" uid="uid://ycdmqo4jip2u" path="res://tipografias/ui_settings.tres" id="4_lpnfq"]
 [ext_resource type="Texture2D" uid="uid://cxuwudpudawuu" path="res://Assets/botonCanion.png" id="7_56r47"]
 [ext_resource type="Texture2D" uid="uid://cnesmpguoip7n" path="res://botones/siguiente_nivel.png" id="7_lpnfq"]
+[ext_resource type="Texture2D" uid="uid://bqnc1m17b1tn7" path="res://Assets/boton_candado.png" id="8_3prwk"]
 [ext_resource type="Texture2D" uid="uid://bfdhkjddup50i" path="res://Assets/botonSuperSemillas.png" id="8_lvtqr"]
 [ext_resource type="Texture2D" uid="uid://bay80kd4qrg7h" path="res://Assets/botonescudo.png" id="9_56r47"]
 [ext_resource type="Texture2D" uid="uid://fanac0snt82v" path="res://Assets/boton_pocion.png" id="10_ff4dl"]
@@ -69,6 +70,10 @@ label_settings = ExtResource("4_lpnfq")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="candado" type="Sprite2D" parent="BotonCanion" unique_id=1697864456]
+position = Vector2(165.21739, 173.91304)
+texture = ExtResource("8_3prwk")
+
 [node name="BotonSuperSemillas" type="TextureButton" parent="." unique_id=712738682]
 offset_left = 449.99997
 offset_top = 256.0
@@ -88,6 +93,10 @@ label_settings = ExtResource("4_lpnfq")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="candado" type="Sprite2D" parent="BotonSuperSemillas" unique_id=1911908955]
+position = Vector2(165.21739, 173.91304)
+texture = ExtResource("8_3prwk")
+
 [node name="BotonValla" type="TextureButton" parent="." unique_id=1377412759]
 offset_left = 842.0
 offset_top = 256.0
@@ -105,6 +114,10 @@ offset_bottom = 302.6667
 text = "$100"
 label_settings = ExtResource("4_lpnfq")
 horizontal_alignment = 1
+
+[node name="candado" type="Sprite2D" parent="BotonValla" unique_id=749299918]
+position = Vector2(165.21739, 173.91304)
+texture = ExtResource("8_3prwk")
 
 [node name="BotonPocion" type="TextureButton" parent="." unique_id=1859827814]
 offset_left = 1210.0001
@@ -124,6 +137,10 @@ text = "$100"
 label_settings = ExtResource("4_lpnfq")
 horizontal_alignment = 1
 
+[node name="candado" type="Sprite2D" parent="BotonPocion" unique_id=1406791036]
+position = Vector2(165.21739, 173.91304)
+texture = ExtResource("8_3prwk")
+
 [node name="BotonPiedra" type="TextureButton" parent="." unique_id=487080942]
 offset_left = 1570.0001
 offset_top = 256.0
@@ -141,6 +158,10 @@ offset_bottom = 290.2174
 text = "$100"
 label_settings = ExtResource("4_lpnfq")
 horizontal_alignment = 1
+
+[node name="candado" type="Sprite2D" parent="BotonPiedra" unique_id=1098584918]
+position = Vector2(165.21739, 173.91304)
+texture = ExtResource("8_3prwk")
 
 [node name="BotonBomba" type="TextureButton" parent="." unique_id=1918006146]
 offset_left = 72.0
@@ -160,6 +181,10 @@ text = "$100"
 label_settings = ExtResource("4_lpnfq")
 horizontal_alignment = 1
 
+[node name="candado" type="Sprite2D" parent="BotonBomba" unique_id=575784895]
+position = Vector2(165.21739, 173.91304)
+texture = ExtResource("8_3prwk")
+
 [node name="BotonAmetralladora" type="TextureButton" parent="." unique_id=811492268]
 offset_left = 440.00006
 offset_top = 616.00006
@@ -177,6 +202,10 @@ offset_bottom = 290.2174
 text = "$100"
 label_settings = ExtResource("4_lpnfq")
 horizontal_alignment = 1
+
+[node name="candado" type="Sprite2D" parent="BotonAmetralladora" unique_id=349949787]
+position = Vector2(165.21739, 173.91304)
+texture = ExtResource("8_3prwk")
 
 [node name="BotonAgua" type="TextureButton" parent="." unique_id=980979773]
 offset_left = 848.0
@@ -196,6 +225,10 @@ text = "$100"
 label_settings = ExtResource("4_lpnfq")
 horizontal_alignment = 1
 
+[node name="candado" type="Sprite2D" parent="BotonAgua" unique_id=1540413265]
+position = Vector2(165.21739, 173.91304)
+texture = ExtResource("8_3prwk")
+
 [node name="BotonAceite" type="TextureButton" parent="." unique_id=2061564388]
 offset_left = 1224.0
 offset_top = 616.0
@@ -214,6 +247,10 @@ text = "$100"
 label_settings = ExtResource("4_lpnfq")
 horizontal_alignment = 1
 
+[node name="candado" type="Sprite2D" parent="BotonAceite" unique_id=1592206244]
+position = Vector2(165.21739, 173.91304)
+texture = ExtResource("8_3prwk")
+
 [node name="BotonAzucar" type="TextureButton" parent="." unique_id=768649894]
 offset_left = 1584.0001
 offset_top = 614.0
@@ -231,6 +268,10 @@ offset_bottom = 304.88892
 text = "$100"
 label_settings = ExtResource("4_lpnfq")
 horizontal_alignment = 1
+
+[node name="candado" type="Sprite2D" parent="BotonAzucar" unique_id=1711013956]
+position = Vector2(165.21739, 173.91304)
+texture = ExtResource("8_3prwk")
 
 [node name="siguiente_nivel" type="TextureButton" parent="." unique_id=499367895]
 offset_left = 1570.0

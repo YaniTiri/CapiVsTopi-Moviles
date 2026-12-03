@@ -16,6 +16,8 @@
 [ext_resource type="AudioStream" uid="uid://n2sbqs2w3sb8" path="res://musica_sfx/musica de cocina.mp3" id="12_xrhem"]
 [ext_resource type="Texture2D" uid="uid://bs03jaqs3i62" path="res://botones/libro.png" id="13_3j4mf"]
 [ext_resource type="PackedScene" uid="uid://dqk8wps22vpb3" path="res://Escenas/recetas.tscn" id="14_2xkeu"]
+[ext_resource type="Texture2D" uid="uid://cpopdvwg5jy66" path="res://botones/btn_publicidad.png" id="17_43n68"]
+[ext_resource type="LabelSettings" uid="uid://ycdmqo4jip2u" path="res://tipografias/ui_settings.tres" id="18_t875h"]
 
 [node name="Control" type="Control" unique_id=1766700942]
 layout_mode = 3
@@ -252,6 +254,13 @@ theme_override_font_sizes/font_size = 22
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
+[node name="LabelContenidoOlla" type="Label" parent="ZonaOlla" unique_id=1592478234]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 149.0
+offset_right = 188.0
+offset_bottom = 172.0
+
 [node name="BadgeCantidad" type="TextureRect" parent="." unique_id=1589499536]
 layout_mode = 0
 offset_left = 151.0
@@ -310,5 +319,25 @@ metadata/_edit_use_anchors_ = true
 visible = false
 layout_mode = 1
 
+[node name="BotonPublicidad" type="TextureButton" parent="." unique_id=312535301]
+visible = false
+layout_mode = 0
+offset_left = 523.0
+offset_top = 82.0
+offset_right = 1231.0
+offset_bottom = 434.0
+scale = Vector2(0.8800012, 0.8800012)
+texture_normal = ExtResource("17_43n68")
+
+[node name="Label" type="Label" parent="BotonPublicidad" unique_id=220152618]
+layout_mode = 0
+offset_left = 304.54504
+offset_top = 163.63614
+offset_right = 517.54504
+offset_bottom = 199.63614
+text = "COCINAR YA!!!"
+label_settings = ExtResource("18_t875h")
+
 [connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
 [connection signal="pressed" from="Libro" to="." method="_on_libro_pressed"]
+[connection signal="pressed" from="BotonPublicidad" to="ZonaOlla" method="_on_boton_publicidad_pressed"]
