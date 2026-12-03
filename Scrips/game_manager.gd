@@ -21,6 +21,7 @@ var frutos_cosechados_en_nivel: int = 0
 var pociones_curativas: int = 0
 var bombas_anti_topos: int = 0
 var vallas_piedra: int = 0
+var origen_tienda: String = "" 
 
 
 #Diccionario de mejoras para comprar con monedas:

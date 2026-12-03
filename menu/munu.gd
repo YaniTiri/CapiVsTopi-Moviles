@@ -32,6 +32,7 @@ func _on_tienda_elaboracion_gui_input(event: InputEvent) -> void:
 
 func _on_tienda_herramientas_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		GameManager.origen_tienda="menu"
 		get_tree().change_scene_to_file("res://Escenas/tienda.tscn")
 
 

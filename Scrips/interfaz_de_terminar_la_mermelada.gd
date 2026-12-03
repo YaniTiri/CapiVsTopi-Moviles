@@ -1,3 +1,3 @@
 extends Node
 
-@onready var interfaz =$interfazdehacermermelada
+@onready var interfaz = $interfaz

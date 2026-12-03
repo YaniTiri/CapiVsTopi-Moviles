@@ -122,6 +122,7 @@ func chequear_victoria (topos_muertos: int) -> void:
 		#registrar nivel avanzado
 		GameManager.nivel_actual = numero_de_nivel
 		GameManager.registrar_nivel_ganado(numero_de_nivel)
+		GameManager.origen_tienda="victoria"
 			
 		#POP-UP desbloqueos
 		# Si este nivel tiene DESBLOQUEOS, mostramos el POPUP y esperamos a que se cierre:

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cxcel0qqxpe8i"]
 
-[ext_resource type="AudioStream" uid="uid://b1ogee14rq5hi" path="res://sfx/interfaz de hacer mermelada.wav" id="1_j0ii7"]
+[ext_resource type="AudioStream" uid="uid://bkgirgc2jhlny" path="res://sfx/interfaz de hacer mermelada.wav" id="1_j0ii7"]
 [ext_resource type="Script" uid="uid://dcaeixbxpasj" path="res://Scrips/interfaz_de_terminar_la_mermelada.gd" id="1_sg1wb"]
 
 [node name="audiomanager" type="Node" unique_id=1914993060]
